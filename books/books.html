@@ -46,7 +46,18 @@
         .slider-track {
             display: flex;
             width: max-content;
+            flex-shrink: 0; /* Houd de volle breedte, anders klopt -50% niet */
             animation: schuif-links 60s linear infinite; /* Loopt nu naar links */
+        }
+
+        /* Elke set is precies de helft. Nieuw boek: in beide sets dezelfde link. */
+        .slider-set {
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        .slider-set a {
+            flex-shrink: 0;
         }
 
         .slider-track img {
@@ -99,30 +110,76 @@
         </table>
       </nav>
       <div class="slider-container">
-        <div class="slider-track"> <a href="http://www.sjardijn.com"><img
-              src="foto1.jpg" alt="1"></a> <a
-href="https://app.bookcreator.com/library/-OEcQC8vaZBT1TBLSD3x/n4MlAtWHDrT6zvz4BRqugo6uoPG2/OhhDBiktSEKK3W3zYcN_Fw/-OfSiPrGIMPNh3LHvGL_"><img
-              src="foto2.jpg" alt="2"></a> <a href="URL_3"><img
-              src="foto3.jpg" alt="3"></a> <a href="URL_4"><img
-              src="foto4.jpg" alt="4"></a> <a href="URL_5"><img
-              src="foto5.jpg" alt="5"></a> <a href="URL_6"><img
-              src="foto6.jpg" alt="6"></a> <a
-href="https://app.bookcreator.com/library/-OEcPu70OipklBYLPrWB/n4MlAtWHDrT6zvz4BRqugo6uoPG2/C-gN8E2yQimUXiDRRmMzKQ/C68S_Q1PRgmEKCgfdIu2bg"><img
-              src="foto7.jpg" alt="7"></a> <a
-href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/MVLm5iTPRlCOqfq4nTgerQ"><img
-              src="foto8.jpg" alt="8"></a> <a href="URL_9"><img
-              src="foto9.jpg" alt="9"></a> <a href="URL_10"><img
-              src="foto10.jpg" alt="10"></a> <a href="URL_1"><img
-              src="foto1.jpg" alt="1"></a> <a href="URL_2"><img
-              src="foto2.jpg" alt="2"></a> <a href="URL_3"><img
-              src="foto3.jpg" alt="3"></a> <a href="URL_4"><img
-              src="foto4.jpg" alt="4"></a> <a href="URL_5"><img
-              src="foto5.jpg" alt="5"></a> <a href="URL_6"><img
-              src="foto6.jpg" alt="6"></a> <a href="URL_7"><img
-              src="foto7.jpg" alt="7"></a> <a href="URL_8"><img
-              src="foto8.jpg" alt="8"></a> <a href="URL_9"><img
-              src="foto9.jpg" alt="9"></a> <a href="URL_10"><img
-              src="foto10.jpg" alt="10"></a> </div>
+        <div class="slider-track">
+          <!--
+            Twee identieke reeksen. De animatie schuift exact -50% (één reeks).
+            Een nieuw boek voeg je in beide .slider-set blokken toe, op dezelfde plek.
+          -->
+          <div class="slider-set">
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/PYswXmCaQmGVKX2JYnonog" target="_blank" rel="noopener noreferrer">
+              <img src="foto1.jpg" alt="Filosof[olog]ie — een onderzoek naar taal, denken en kunst">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/3fbMtzFlRr29amJrCj-NhQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto2.jpg" alt="BlackBox">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/i7ZOG1ZsTy2Xj1bHE0rKAQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto3.jpg" alt="Kunstboek — een overzicht">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/sMGxhNpRQEKeoS37kimU9A" target="_blank" rel="noopener noreferrer">
+              <img src="foto4.jpg" alt="LEEG VIERKANT — OMNIVERSUM 1986">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/lmmU5GlZRZynTrBeR_t0dQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto5.jpg" alt="Stalking Letters">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/C-gN8E2yQimUXiDRRmMzKQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto6.jpg" alt="Gedichten — Voor Een Verloren Liefde">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/Wqj3IRMbTpawQSi-qjV_8g" target="_blank" rel="noopener noreferrer">
+              <img src="foto7.jpg" alt="le dos / de achterkant preview">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/MVLm5iTPRlCOqfq4nTgerQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto8.jpg" alt="Blootgesteld — Liefde en Geweld">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/ny_vwE-0QDOVyj3VAN4E1g" target="_blank" rel="noopener noreferrer">
+              <img src="foto9.jpg" alt="Asnières juli 2023">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/7s7m0NF5TqWI-F4o31My1Q" target="_blank" rel="noopener noreferrer">
+              <img src="foto10.jpg" alt="De oorlog van mijn vader">
+            </a>
+          </div>
+          <div class="slider-set">
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/PYswXmCaQmGVKX2JYnonog" target="_blank" rel="noopener noreferrer">
+              <img src="foto1.jpg" alt="Filosof[olog]ie — een onderzoek naar taal, denken en kunst">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/3fbMtzFlRr29amJrCj-NhQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto2.jpg" alt="BlackBox">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/i7ZOG1ZsTy2Xj1bHE0rKAQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto3.jpg" alt="Kunstboek — een overzicht">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/sMGxhNpRQEKeoS37kimU9A" target="_blank" rel="noopener noreferrer">
+              <img src="foto4.jpg" alt="LEEG VIERKANT — OMNIVERSUM 1986">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/lmmU5GlZRZynTrBeR_t0dQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto5.jpg" alt="Stalking Letters">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/C-gN8E2yQimUXiDRRmMzKQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto6.jpg" alt="Gedichten — Voor Een Verloren Liefde">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/Wqj3IRMbTpawQSi-qjV_8g" target="_blank" rel="noopener noreferrer">
+              <img src="foto7.jpg" alt="le dos / de achterkant preview">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/MVLm5iTPRlCOqfq4nTgerQ" target="_blank" rel="noopener noreferrer">
+              <img src="foto8.jpg" alt="Blootgesteld — Liefde en Geweld">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/ny_vwE-0QDOVyj3VAN4E1g" target="_blank" rel="noopener noreferrer">
+              <img src="foto9.jpg" alt="Asnières juli 2023">
+            </a>
+            <a href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/7s7m0NF5TqWI-F4o31My1Q" target="_blank" rel="noopener noreferrer">
+              <img src="foto10.jpg" alt="De oorlog van mijn vader">
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </body>

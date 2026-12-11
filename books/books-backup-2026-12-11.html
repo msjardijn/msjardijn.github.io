@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Martin Sjardijn | Beeldend Kunstenaar &amp; Schrijver</title>
+    <style>
+        /* Achtergrond instellingen */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url('https://msjardijn.github.io/sculptures/fonds2g.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .content-container {
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.4); 
+            min-height: 100%;
+        }
+
+        a { color: #ffffff; text-decoration: none; padding: 5px 10px; }
+        a:hover { text-decoration: underline; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        td { padding: 10px; text-align: center; }
+
+        /* --- NIEUWE SLIDER CSS --- */
+        .slider-container {
+            width: 100%;
+            overflow: hidden;
+            background: transparent;
+            padding: 60px 0; /* Ruimte voor de vergroting bij hover */
+            display: flex;
+        }
+
+        .slider-track {
+            display: flex;
+            width: max-content;
+            animation: schuif-links 60s linear infinite; /* Loopt nu naar links */
+        }
+
+        .slider-track img {
+            height: 300px; /* Lager zoals gevraagd */
+            width: auto;
+            margin: 0 15px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            transition: transform 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        /* Foto wordt groter als je hem aanwijst */
+        .slider-track img:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+
+        /* Stop animatie bij hover */
+        .slider-container:hover .slider-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes schuif-links {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* Schuift naar links voor oneindige loop */
+        }
+    </style>
+  </head>
+  <body>
+    <div class="content-container">
+      <header>
+        <h1>&nbsp;&nbsp;&nbsp; MARTIN SJARDIJN &nbsp; <strong>BOOKS</strong>
+        </h1>
+      </header>
+      <nav>
+        <table>
+          <tbody>
+            <tr>
+              <td><a href="../index.html"><strong>HOME</strong></a></td>
+              <td><a href="../about/about.html"><strong>ABOUT</strong></a></td>
+              <td><a href="../drawings/drawings.html"><strong>DRAWINGS</strong></a></td>
+              <td><a href="../sculptures/sculptures.html"><strong>SCULPTURES</strong></a></td>
+              <td><a href="../paintings/paintings.html"><strong>PAINTINGS</strong></a></td>
+              <td><a href="../writings/writings.html"><strong>WRITINGS</strong></a></td>
+              <td><a href="../projects/projects.html"><strong>PROJECTS</strong></a></td>
+              <td><a href="../links/links.html"><strong>LINKS</strong></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </nav>
+      <div class="slider-container">
+        <div class="slider-track"> <a href="http://www.sjardijn.com"><img
+              src="foto1.jpg" alt="1"></a> <a
+href="https://app.bookcreator.com/library/-OEcQC8vaZBT1TBLSD3x/n4MlAtWHDrT6zvz4BRqugo6uoPG2/OhhDBiktSEKK3W3zYcN_Fw/-OfSiPrGIMPNh3LHvGL_"><img
+              src="foto2.jpg" alt="2"></a> <a href="URL_3"><img
+              src="foto3.jpg" alt="3"></a> <a href="URL_4"><img
+              src="foto4.jpg" alt="4"></a> <a href="URL_5"><img
+              src="foto5.jpg" alt="5"></a> <a href="URL_6"><img
+              src="foto6.jpg" alt="6"></a> <a
+href="https://app.bookcreator.com/library/-OEcPu70OipklBYLPrWB/n4MlAtWHDrT6zvz4BRqugo6uoPG2/C-gN8E2yQimUXiDRRmMzKQ/C68S_Q1PRgmEKCgfdIu2bg"><img
+              src="foto7.jpg" alt="7"></a> <a
+href="https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/MVLm5iTPRlCOqfq4nTgerQ"><img
+              src="foto8.jpg" alt="8"></a> <a href="URL_9"><img
+              src="foto9.jpg" alt="9"></a> <a href="URL_10"><img
+              src="foto10.jpg" alt="10"></a> <a href="URL_1"><img
+              src="foto1.jpg" alt="1"></a> <a href="URL_2"><img
+              src="foto2.jpg" alt="2"></a> <a href="URL_3"><img
+              src="foto3.jpg" alt="3"></a> <a href="URL_4"><img
+              src="foto4.jpg" alt="4"></a> <a href="URL_5"><img
+              src="foto5.jpg" alt="5"></a> <a href="URL_6"><img
+              src="foto6.jpg" alt="6"></a> <a href="URL_7"><img
+              src="foto7.jpg" alt="7"></a> <a href="URL_8"><img
+              src="foto8.jpg" alt="8"></a> <a href="URL_9"><img
+              src="foto9.jpg" alt="9"></a> <a href="URL_10"><img
+              src="foto10.jpg" alt="10"></a> </div>
+      </div>
+    </div>
+  </body>
+</html>
