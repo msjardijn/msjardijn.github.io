@@ -1,0 +1,57 @@
+/* Book Creator flipbook - museumachtige, donker-warme presentatie */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:radial-gradient(ellipse at 50% 40%,#3a3029 0%,#231d19 55%,#141110 100%);color:#e9dfd2;
+ font-family:"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.fb-head{flex:0 0 auto;height:44px;display:flex;align-items:center;justify-content:center;position:relative;padding:0 16px}
+.fb-back{position:absolute;left:16px;color:#cbb89f;text-decoration:none;font-size:14px}
+.fb-back:hover{color:#fff}
+.fb-title{display:flex;gap:12px;align-items:baseline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.fb-t{font-family:Georgia,serif;font-size:17px;letter-spacing:.04em;color:#f3e9dc}
+.fb-a{font-size:13px;color:#a8977f}
+.fb-stage{flex:1 1 auto;display:flex;align-items:center;justify-content:center;position:relative;min-height:0}
+.fb-frame{position:relative;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.fb-loading{position:absolute;color:#a8977f;font-size:15px}
+.fb-book .page{background:#fff;overflow:hidden}
+.fb-book .page .canvas{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.fb-book .page.hard-shadow::after{content:"";position:absolute;inset:0;pointer-events:none}
+.it{position:absolute}
+.it.text{white-space:pre-wrap;color:#000;font-weight:400;font-feature-settings:"liga" 0;
+ text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.it.text strong,.it.text b{font-weight:700}
+.it.text em,.it.text i{font-style:italic}
+.it.text s,.it.text strike{text-decoration:line-through}
+.it.text a{color:rgb(0,0,238);text-decoration:underline}
+.it.text em[style] a,.it.text span[style*="color"] a,.it.text strong[style] a,.it.text[style*="color"] a{color:inherit}
+.it.text ul,.it.text ol{margin:0;padding:0 0 0 2em;line-height:1.4}
+.it.text ul{list-style:disc}.it.text ol{list-style:decimal}
+.it.text li{margin:0;padding:0;position:relative}
+.it.text sub,.it.text sup{position:relative;font-size:75%;vertical-align:baseline;line-height:0}
+.it.text sup{top:-.5em}.it.text sub{bottom:-.25em}
+.it.text p{margin:0}
+.it.img{overflow:hidden}
+.it.img img{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.it.audio button{width:100%;height:100%;border-radius:50%;border:0;padding:0;cursor:pointer;
+ background:#e8541e;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.it.audio button svg{width:46%;height:46%;fill:currentColor;pointer-events:none}
+.it.audio button.playing{background:#b23b10}
+.backcover{position:absolute;inset:0;background:linear-gradient(160deg,#3b2f27,#1d1714);color:#e9dfd2;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%}
+.backcover .bt{font-family:Georgia,serif;font-size:30px;letter-spacing:.05em}
+.backcover .ba{margin-top:14px;font-size:17px;color:#cbb89f}
+.backcover .bd{margin-top:24px;font-size:14px;color:#a8977f;font-style:italic}
+.fb-bar{flex:0 0 auto;height:60px;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 12px}
+.fb-bar button{background:rgba(255,255,255,.07);color:#efe4d6;border:1px solid rgba(255,255,255,.18);
+ border-radius:20px;padding:8px 18px;font-size:15px;cursor:pointer}
+.fb-bar button:hover:not(:disabled){background:rgba(255,255,255,.16)}
+.fb-bar button:disabled{opacity:.35;cursor:default}
+.fb-ind{min-width:90px;text-align:center;font-variant-numeric:tabular-nums;color:#d8cab7;font-size:15px}
+.fb-fs{margin-left:18px}
+.fb-noscript{text-align:center}
+@media (max-width:600px){.fb-a{display:none}.fb-fs{margin-left:0}.fb-bar button{padding:7px 12px;font-size:14px}.fb-back{font-size:12px}}
+.it.video video{display:block;object-fit:contain}
+.it.link a.lnk{position:absolute;inset:0;display:block;background:#111;overflow:hidden;color:#fff;text-decoration:none}
+.it.link a.lnk img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.it.link .lplay{position:absolute;left:50%;top:50%;width:64px;height:44px;margin:-22px 0 0 -32px;background:#c00;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.it.link .lplay svg{width:26px;height:26px;fill:#fff}
+.it.link .lt{position:absolute;left:0;right:0;bottom:0;padding:6px 10px;background:rgba(0,0,0,.6);font-size:14px}
