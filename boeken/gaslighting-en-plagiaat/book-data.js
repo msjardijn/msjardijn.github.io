@@ -4,10 +4,10 @@ window.BOOK_DATA={
  "description": "",
  "pageWidth": 450,
  "pageHeight": 675,
- "pageCount": 384,
+ "pageCount": 377,
  "chunk": 40,
  "chunks": 10,
- "contentPages": 383,
+ "contentPages": 376,
  "hasBack": true,
  "layout": 0,
  "fonts": {
