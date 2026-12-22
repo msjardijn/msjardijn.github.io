@@ -4,10 +4,10 @@ window.BOOK_DATA={
  "description": "Part of BlackBox https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/wg2BmF9_S_iFliNXQT9Meg",
  "pageWidth": 450,
  "pageHeight": 675,
- "pageCount": 1137,
+ "pageCount": 1136,
  "chunk": 40,
  "chunks": 29,
- "contentPages": 1136,
+ "contentPages": 1135,
  "hasBack": true,
  "layout": 0,
  "fonts": {
