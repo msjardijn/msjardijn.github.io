@@ -77,7 +77,7 @@
   "pageWidth": 450,
   "pageHeight": 675,
   "warnings": [],
-  "category": "kunst"
+  "category": "filosofie"
  },
  "3fbMtzFlRr29amJrCj-NhQ": {
   "slug": "blackbox",
@@ -356,26 +356,6 @@
   "links": 0,
   "failed": 0,
   "bytes": 85793,
-  "cover": true,
-  "pageWidth": 450,
-  "pageHeight": 675,
-  "warnings": [],
-  "category": "filosofie"
- },
- "L-tZ9bxnTGSU18UZdAEXcA": {
-  "slug": "filosofologie-filosofie-editie",
-  "title": "FILOSOF[OLOG]IE",
-  "author": "Martin Sjardijn",
-  "id": "L-tZ9bxnTGSU18UZdAEXcA",
-  "layout": 0,
-  "pages": 1164,
-  "contentPages": 1163,
-  "images": 84,
-  "audio": 5,
-  "video": 0,
-  "links": 0,
-  "failed": 0,
-  "bytes": 14493188,
   "cover": true,
   "pageWidth": 450,
   "pageHeight": 675,
