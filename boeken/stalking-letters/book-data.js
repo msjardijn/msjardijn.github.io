@@ -4,10 +4,10 @@ window.BOOK_DATA={
  "description": "Brieven aan  Olga",
  "pageWidth": 450,
  "pageHeight": 675,
- "pageCount": 114,
+ "pageCount": 491,
  "chunk": 40,
- "chunks": 3,
- "contentPages": 113,
+ "chunks": 13,
+ "contentPages": 490,
  "hasBack": true,
  "layout": 0,
  "fonts": {
@@ -15,5 +15,5 @@ window.BOOK_DATA={
   "EB Garamond": "'EB Garamond', Georgia, 'Times New Roman', serif"
  },
  "source": "https://read.bookcreator.com/n4MlAtWHDrT6zvz4BRqugo6uoPG2/lmmU5GlZRZynTrBeR_t0dQ",
- "built": "2026-12-14 09:20"
+ "built": "2026-12-22 17:35"
 };
