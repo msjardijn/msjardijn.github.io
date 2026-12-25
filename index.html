@@ -19,245 +19,126 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Martin Sjardijn","jobTitle":"beeldend kunstenaar","url":"https://sjardijn.com/","description":"Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.","birthDate":"1947","sameAs":["https://nl.wikipedia.org/wiki/Martin_Sjardijn","https://www.pulchri.nl/nl/kunstenaars/martin-sjardijn/","https://haagsekunstkring.nl/onze-leden/77/kunstenaar","https://www.haagsekunstenaars.nl/cv/665","https://www.instagram.com/martin_sjardijn/","https://www.facebook.com/msjardijn","https://www.youtube.com/@martinsjardijn","https://moongallery.eu/artist/martin-sjardijn/","https://www.saatchiart.com/account/collection/740555"]}</script>
 <!-- seo:end -->
 
+    <meta charset="UTF-8">
     <meta http-equiv="content-type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    
-    
     <meta name="author" content="Martin Sjardijn">
-    
-    <style>
-        /* GLOBALE RESET & BASIS */
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            background: #111 url('https://msjardijn.github.io/sculptures/fonds2g.jpg') no-repeat center center fixed;
-            background-size: cover;
-            height: 100vh;
-            overflow: hidden;
-            font-family: Arial, sans-serif;
-            color: white;
-        }
-
-        /* TYPO & KOP */
-        header h1 { 
-            margin-left: 20px; 
-            font-size: 2rem;
-            letter-spacing: 2px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
-        }
-
-        /* ————— NAVIGATIE ————— */
-        nav {
-            position: relative;
-            z-index: 1000;
-            padding: 20px;
-            text-align: center;
-            background: none;
-        }
-        nav table {
-            margin: 0 auto;
-            border-collapse: collapse;
-        }
-        nav td { 
-            padding: 0 10px; 
-        }
-        nav a { 
-            color: white; 
-            text-decoration: none; 
-            font-weight: bold;
-            font-size: 1.1rem;
-            transition: color 0.2s, border-bottom 0.2s;
-            padding-bottom: 4px;
-            border-bottom: 1px solid transparent;
-        }
-        nav a:hover {
-            color: gold;
-            border-bottom-color: gold;
-        }
-
-        /* ————— 3D KUBUS ————— */
-        .stage {
-            width: 200px;
-            height: 200px;
-            position: absolute;
-            top: 55%;
-            left: 50%;
-            margin-left: -100px;
-            margin-top: -100px;
-            perspective: 800px;
-            z-index: 999;
-        }
-
-        /* KLIKBARE OVERLAY — onzichtbaar, vangt klikken */
-        .cube-link {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 200px;
-            height: 200px;
-            z-index: 1001;               /* Boven de kubus */
-            cursor: pointer;
-            pointer-events: auto;         /* Actief voor klik */
-            background: transparent;       /* Volledig doorzichtig */
-            border-radius: 4px;
-        }
-
-        /* KUBUS ZELF: GEEN MUISGEBEURTENISSEN (klik gaat door naar overlay) */
-        .cube {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            /* standaard animatie (draaien) */
-            animation: rotate 20s infinite linear;
-            /* geen directe muisgebeurtenissen op kubus, hover gebeurt op .stage */
-            pointer-events: none;          
-        }
-
-        /* ZODRA DE MUIS OVER DE .stage (het hele kubusgebied) gaat, stoppen we de animatie */
-        .stage:hover .cube {
-            animation-play-state: paused;
-        }
-
-        /* VLAKKEN met goudkleurige rand */
-        .face {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: #222; /* Donkere achtergrond voor als afbeelding niet laadt */
-            border: 1px solid gold;
-            box-sizing: border-box;
-            overflow: hidden;
-            box-shadow: 0 0 8px rgba(255,215,0,0.3);
-            backface-visibility: visible;
-        }
-
-        .face img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            /* Zwart-wit filtering voor een artistiek effect */
-            filter: grayscale(80%) contrast(1.1);
-            transition: filter 0.3s;
-        }
-        
-        /* Subtiel effect als de kubus stilstaat */
-        .stage:hover .face img {
-            filter: grayscale(40%) contrast(1.2); 
-        }
-
-        /* 3D posities – correct */
-        .front  { transform: translateZ(100px); }
-        .back   { transform: rotateY(180deg) translateZ(100px); }
-        .right  { transform: rotateY(90deg) translateZ(100px); }
-        .left   { transform: rotateY(-90deg) translateZ(100px); }
-        .top    { transform: rotateX(90deg) translateZ(100px); }
-        .bottom { transform: rotateX(-90deg) translateZ(100px); }
-
-        @keyframes rotate {
-            0%   { transform: rotateX(0deg) rotateY(0deg); }
-            100% { transform: rotateX(360deg) rotateY(360deg); }
-        }
-
-        /* ————— LOGO ONDER ————— */
-        .logo-bottom {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            opacity: 0.9;
-            transition: opacity 0.2s;
-        }
-        .logo-bottom img {
-            display: block;
-            width: 76px;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-        .logo-bottom:hover {
-            opacity: 1;
-        }
-
-        a, button {
-            cursor: pointer;
-        }
-    </style>
+    <link rel="stylesheet" href="css/glazen-kubus.css">
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+    </script>
 </head>
 <body>
+    <a class="skip" href="#inhoud">Ga naar de inhoud</a>
 
-    <!-- HOOFDTITEL -->
-    <header>
-        <h1>MARTIN SJARDIJN</h1>
+    <header class="topbar">
+        <div class="brand">
+            <h1>MARTIN SJARDIJN</h1>
+            <p>Beeldend kunstenaar en schrijver · glazen kubus met boeken, schilderijen en sculpturen</p>
+        </div>
+        <nav class="hoofd" aria-label="Hoofdnavigatie">
+            <a href="about/about.html">Over</a>
+            <a href="paintings/paintings.html">Schilderijen</a>
+            <a href="drawings/drawings.html">Tekeningen</a>
+            <a href="sculptures/sculptures.html">Sculpturen</a>
+            <a href="books/books.html">Boeken</a>
+            <a href="boeken/">Flipbooks</a>
+            <a href="writings/writings.html">Geschriften</a>
+            <a href="projects/projects.html">Projecten</a>
+            <a href="links/links.html">Links</a>
+        </nav>
     </header>
 
-    <!-- NAVIGATIEBALK -->
-    <nav>
-        <table cellspacing="2" cellpadding="2" border="0" align="center">
-            <tbody>
-                <tr>
-                    <td><a href="about/about.html">ABOUT</a></td>
-                    <td><a href="paintings/paintings.html">PAINTINGS</a></td>
-                    <td><a href="drawings/drawings.html">DRAWINGS</a></td>
-                    <td><a href="sculptures/sculptures.html">SCULPTURES</a></td>
-                    <td><a href="books/books.html">BOOKS</a></td>
-                    <td><a href="boeken/">FLIPBOOKS</a></td>
-                    <td><a href="writings/writings.html">WRITINGS</a></td>
-                    <td><a href="projects/projects.html">PROJECTS</a></td>
-                    <td><a href="links/links.html">LINKS</a></td>
-                </tr>
-            </tbody>
-        </table>
-    </nav>
+    <main id="inhoud">
+        <div id="podium">
+            <canvas id="kubus-canvas" aria-label="Roterende glazen kubus met werken van Martin Sjardijn"></canvas>
+            <p class="laden" id="laden">De glazen kubus wordt geladen…</p>
+            <p class="fout" id="fout" hidden></p>
+            <div class="fallback" id="fallback">
+                <p>De interactieve kubus is hier niet beschikbaar. Bekijk de werken hieronder of ga naar de bestaande pagina’s.</p>
+                <h2>Schilderijen</h2>
+                <div class="raster">
+                    <a href="paintings/paintings.html"><img src="paintings/foto1.jpg" alt="Schilderij van Martin Sjardijn"><span>Schilderij</span></a>
+                    <a href="paintings/paintings.html"><img src="paintings/foto2.jpg" alt="Schilderij van Martin Sjardijn"><span>Schilderij</span></a>
+                    <a href="paintings/paintings.html"><img src="paintings/foto5.jpg" alt="Schilderij van Martin Sjardijn"><span>Schilderij</span></a>
+                    <a href="paintings/paintings.html"><img src="paintings/foto8.jpg" alt="Schilderij van Martin Sjardijn"><span>Schilderij</span></a>
+                </div>
+                <h2>Sculpturen</h2>
+                <div class="raster">
+                    <a href="sculptures/sculptures.html"><img src="sculptures/foto1.jpg" alt="Blue Knot on the Moon 1994"><span>Blue Knot on the Moon</span></a>
+                    <a href="sculptures/sculptures.html"><img src="sculptures/foto4.jpg" alt="BlackBox on the Moon"><span>BlackBox on the Moon</span></a>
+                    <a href="sculptures/sculptures.html"><img src="sculptures/foto8.jpg" alt="Leeg Vierkant 1986"><span>Leeg Vierkant</span></a>
+                    <a href="sculptures/sculptures.html"><img src="sculptures/foto9.jpg" alt="Weightless Sculptures"><span>Weightless Sculptures</span></a>
+                </div>
+                <h2>Boeken</h2>
+                <div class="raster">
+                    <a href="boeken/liefde-en-geweld/index.html"><img src="boeken/liefde-en-geweld/cover.webp" alt="Omslag Liefde en Geweld"><span>Liefde en Geweld</span></a>
+                    <a href="boeken/filosofologie/index.html"><img src="boeken/filosofologie/cover.webp" alt="Omslag Filosofologie"><span>Filosof[olog]ie</span></a>
+                    <a href="boeken/blackbox/index.html"><img src="books/foto2.jpg" alt="Omslag BlackBox"><span>BlackBox</span></a>
+                    <a href="boeken/the-art-of-nietzsche/index.html"><img src="boeken/the-art-of-nietzsche/cover.webp" alt="Omslag The Art of Nietzsche"><span>The Art of Nietzsche</span></a>
+                    <a href="boeken/stalking-letters/index.html"><img src="boeken/stalking-letters/cover.webp" alt="Omslag Stalking Letters"><span>Stalking Letters</span></a>
+                    <a href="boeken/de-oorlog-van-mijn-vader/index.html"><img src="boeken/de-oorlog-van-mijn-vader/cover.webp" alt="Omslag De oorlog van mijn vader"><span>De oorlog van mijn vader</span></a>
+                </div>
+            </div>
+        </div>
+    </main>
 
-    <!-- KUBUS MET OVERLAY-LINK & HOVER STOP -->
-    <div class="stage">
-        <!-- KLIKBARE OVERLAY (onzichtbare link) -->
-        <a href="projects/ai-en-het-genie.html" 
-           class="cube-link" 
-           target="_blank" 
-           rel="noopener noreferrer"
-           aria-label="Meer informatie over projecten (opent in nieuwe tab)">
-        </a>
+    <div class="bediening">
+        <div class="groep" role="group" aria-label="Kubusbediening">
+            <button type="button" class="knop" id="pauze" aria-pressed="false">Pauzeer rotatie</button>
+            <button type="button" class="knop" data-filter="alles" aria-pressed="true">Alles</button>
+            <button type="button" class="knop" data-filter="boek">Boeken</button>
+            <button type="button" class="knop" data-filter="schilderij">Schilderijen</button>
+            <button type="button" class="knop" data-filter="sculptuur">Sculpturen</button>
+            <button type="button" class="knop" id="inzoomen">Inzoomen</button>
+            <button type="button" class="knop" id="uitzoomen">Uitzoomen</button>
+        </div>
+        <p class="hint">Sleep om te draaien, scroll of knijp om te zoomen, klik op een werk voor meer informatie.</p>
+        <div class="groep">
+            <a class="knop" href="projects/ai-en-het-genie.html">AI en het genie</a>
+            <a class="knop" href="about/about.html">Biografie</a>
+        </div>
+    </div>
 
-        <!-- ROTERENDE 3D KUBUS met ECHTE AFBEELDINGEN -->
-        <div class="cube">
-            <div class="face front">
-                <img src="foto1.jpg" alt="Voorzijde kubus - Martin Sjardijn kunstwerk">
-            </div>
-            <div class="face back">
-                <img src="de.jpg" alt="Achterzijde kubus - Martin Sjardijn kunstwerk">
-            </div>
-            <div class="face right">
-                <img src="foto1.jpg" alt="Rechterzijde kubus - Martin Sjardijn kunstwerk">
-            </div>
-            <div class="face left">
-                <img src="de.jpg" alt="Linkerzijde kubus - Martin Sjardijn kunstwerk">
-            </div>
-            <div class="face top">
-                <img src="foto1.jpg" alt="Bovenzijde kubus - Martin Sjardijn kunstwerk">
-            </div>
-            <div class="face bottom">
-                <img src="de.jpg" alt="Onderzijde kubus - Martin Sjardijn kunstwerk">
+    <div class="voetlogo">
+        <img src="stroom-logo.jpg" alt="Logo van Stroom" width="64" height="32">
+    </div>
+
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-titel">
+        <div class="kaart">
+            <img src="foto1.jpg" alt="">
+            <p class="soort"></p>
+            <h2 id="overlay-titel"></h2>
+            <p class="beschrijving"></p>
+            <div class="acties">
+                <a class="knop naar-pagina" href="index.html">Bekijk de pagina</a>
+                <button type="button" class="knop sluiten">Sluiten</button>
             </div>
         </div>
     </div>
 
-    <!-- VASTE LOGO ONDERLINKS -->
-    <div class="logo-bottom">
-        <img src="stroom-logo.jpg" alt="Logo van Stroom" width="76" height="38">
-    </div>
+    <nav class="seo-lijst" aria-label="Volledige inhoudsopgave">
+        <a href="about/about.html">ABOUT</a>
+        <a href="paintings/paintings.html">PAINTINGS</a>
+        <a href="drawings/drawings.html">DRAWINGS</a>
+        <a href="sculptures/sculptures.html">SCULPTURES</a>
+        <a href="books/books.html">BOOKS</a>
+        <a href="boeken/">FLIPBOOKS</a>
+        <a href="writings/writings.html">WRITINGS</a>
+        <a href="projects/projects.html">PROJECTS</a>
+        <a href="links/links.html">LINKS</a>
+        <a href="projects/ai-en-het-genie.html">AI en het genie</a>
+        <p>Martin Sjardijn, geboren in 1947, is beeldend kunstenaar en schrijver. Deze homepage toont zijn boeken, schilderijen en sculpturen in een glazen kubus.</p>
+    </nav>
 
+    <noscript>
+        <p>Zet JavaScript aan om de roterende glazen kubus te zien. De werken blijven bereikbaar via de navigatie hierboven.</p>
+    </noscript>
+
+    <script type="module" src="js/glazen-kubus.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-

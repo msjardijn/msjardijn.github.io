@@ -1,0 +1,309 @@
+:root {
+  --ink: #1c2430;
+  --muted: #5b6775;
+  --line: rgba(28, 36, 48, 0.12);
+  --glass: rgba(255, 255, 255, 0.72);
+  --accent: #8a6a32;
+  --bg: #e7eaee;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 18%, #f7f8fa 0%, var(--bg) 46%, #d5dbe2 100%);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+}
+
+.skip:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 20;
+  background: #fff;
+  padding: 8px 12px;
+}
+
+.topbar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 18px 22px 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+}
+
+nav.hoofd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: flex-end;
+}
+
+nav.hoofd a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+}
+
+nav.hoofd a:hover,
+nav.hoofd a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+#podium {
+  position: absolute;
+  inset: 92px 0 132px;
+}
+
+#kubus-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+#kubus-canvas:active { cursor: grabbing; }
+
+.laden,
+.fout {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.92rem;
+  backdrop-filter: blur(10px);
+}
+
+.bediening {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 8px 18px 14px;
+  background: linear-gradient(to top, rgba(231, 234, 238, 0.94), rgba(231, 234, 238, 0.55));
+}
+
+.groep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button.knop,
+.groep a.knop {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+}
+
+button.knop:hover,
+button.knop:focus-visible,
+.groep a.knop:hover,
+button.knop[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.78rem;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18, 24, 32, 0.42);
+}
+
+.overlay.open { display: flex; }
+
+.kaart {
+  width: min(560px, 100%);
+  background: #fbfcfd;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px rgba(20, 28, 38, 0.22);
+  padding: 18px;
+}
+
+.kaart img {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  background: #eef1f4;
+}
+
+.kaart .soort {
+  margin: 12px 0 4px;
+  color: var(--accent);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kaart h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.kaart .beschrijving {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.kaart .acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kaart a.knop {
+  display: inline-block;
+}
+
+.fallback {
+  display: none;
+  position: absolute;
+  inset: 92px 16px 108px;
+  overflow: auto;
+  padding: 8px 4px 20px;
+}
+
+.fallback.zichtbaar { display: block; }
+
+.fallback h2 {
+  margin: 18px 0 10px;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.raster a {
+  color: inherit;
+  text-decoration: none;
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+
+.raster img {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.raster span {
+  display: block;
+  margin-top: 6px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.78rem;
+}
+
+.seo-lijst {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.voetlogo {
+  position: absolute;
+  right: 16px;
+  left: auto;
+  bottom: 92px;
+  z-index: 4;
+  opacity: 0.85;
+}
+
+.voetlogo img {
+  display: block;
+  width: 64px;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  body { overflow: hidden; }
+  .topbar { padding: 12px 12px 4px; }
+  nav.hoofd { justify-content: flex-start; }
+  #podium { inset: 136px 0 196px; }
+  .fallback { inset: 136px 10px 196px; }
+  .bediening { padding: 8px 10px 12px; }
+  .hint { width: 100%; }
+  .voetlogo { display: none; }
+  .brand p { font-size: 0.78rem; }
+}
