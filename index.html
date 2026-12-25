@@ -22,6 +22,7 @@
     <meta http-equiv="content-type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta name="author" content="Martin Sjardijn">
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="css/glazen-kubus.css">
     <script type="importmap">
     {
@@ -148,30 +149,18 @@
 
     <!-- GLAZEN KUBUS OP DE PLAATS VAN DE OUDE ROTERENDE KUBUS -->
     <div class="stage">
-        <canvas id="kubus-canvas" aria-label="Roterende glazen kubus met werken van Martin Sjardijn"></canvas>
+        <!-- Zelfde verwijzing als de huidige kubus op main: de hele kubus is één link -->
+        <a href="projects/ai-en-het-genie.html"
+           class="cube-link"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Meer informatie over projecten (opent in nieuwe tab)">
+        </a>
+        <canvas id="kubus-canvas" aria-hidden="true"></canvas>
         <p class="laden" id="laden">De glazen kubus wordt geladen…</p>
         <p class="fout" id="fout" hidden></p>
         <div class="fallback" id="fallback">
-            <p>De interactieve kubus is hier niet beschikbaar.</p>
-            <div class="raster">
-                <a href="paintings/paintings.html"><img src="paintings/foto1.jpg" alt="Schilderij van Martin Sjardijn"></a>
-                <a href="sculptures/sculptures.html"><img src="sculptures/foto1.jpg" alt="Blue Knot on the Moon"></a>
-                <a href="boeken/liefde-en-geweld/index.html"><img src="boeken/liefde-en-geweld/cover.webp" alt="Omslag Liefde en Geweld"></a>
-                <a href="projects/ai-en-het-genie.html"><img src="foto1.jpg" alt="AI en het Genie"></a>
-            </div>
-        </div>
-    </div>
-
-    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-titel">
-        <div class="kaart">
-            <img src="foto1.jpg" alt="">
-            <p class="soort"></p>
-            <h2 id="overlay-titel"></h2>
-            <p class="beschrijving"></p>
-            <div class="acties">
-                <a class="knop naar-pagina" href="index.html">Bekijk de pagina</a>
-                <button type="button" class="knop sluiten">Sluiten</button>
-            </div>
+            <p>De glazen kubus is hier niet beschikbaar.</p>
         </div>
     </div>
 
