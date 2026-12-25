@@ -23,14 +23,6 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta name="author" content="Martin Sjardijn">
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="css/glazen-kubus.css">
-    <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three.module.js"
-      }
-    }
-    </script>
 
     <style>
         /* GLOBALE RESET & BASIS */
@@ -87,14 +79,120 @@
 
         /* ————— 3D KUBUS ————— */
         .stage {
-            width: min(78vw, 520px);
-            height: min(78vw, 520px);
+            width: 200px;
+            height: 200px;
             position: absolute;
             top: 55%;
             left: 50%;
-            margin-left: calc(min(78vw, 520px) / -2);
-            margin-top: calc(min(78vw, 520px) / -2);
+            margin-left: -100px;
+            margin-top: -100px;
+            perspective: 800px;
             z-index: 999;
+        }
+
+        /* KLIKBARE OVERLAY — onzichtbaar, vangt klikken */
+        .cube-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            z-index: 1001;
+            cursor: pointer;
+            pointer-events: auto;
+            background: transparent;
+            border-radius: 4px;
+        }
+
+        /* KUBUS ZELF: GEEN MUISGEBEURTENISSEN (klik gaat door naar overlay) */
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 20s infinite linear;
+            pointer-events: none;
+        }
+
+        /* ZODRA DE MUIS OVER DE .stage gaat, stopt de animatie */
+        .stage:hover .cube {
+            animation-play-state: paused;
+        }
+
+        /* GLAZEN VLAKKEN: half transparant, zodat de andere kanten zichtbaar blijven */
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+            box-sizing: border-box;
+            border: 1px solid rgba(232, 246, 255, 0.9);
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.34), rgba(186, 220, 240, 0.10) 42%, rgba(255,255,255,0.16)),
+                rgba(170, 210, 235, 0.12);
+            box-shadow:
+                inset 0 0 22px rgba(255,255,255,0.28),
+                inset 0 1px 0 rgba(255,255,255,0.7),
+                0 0 12px rgba(170, 220, 255, 0.28);
+            backface-visibility: visible;
+            transform-style: preserve-3d;
+        }
+
+        .face::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(118deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.06) 28%, transparent 46%);
+            pointer-events: none;
+        }
+
+        .face img,
+        .binnen img {
+            position: absolute;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+            background: rgba(20, 24, 30, 0.35);
+            backface-visibility: visible;
+        }
+
+        .face .schilderij { width: 70px; height: 70px; top: 8px; }
+        .face .schilderij.links { left: 8px; }
+        .face .schilderij.rechts { right: 8px; }
+        .face .sculptuur { width: 62px; height: 46px; top: 84px; }
+        .face .sculptuur.links { left: 8px; }
+        .face .sculptuur.rechts { right: 8px; }
+        .face .boek { width: 40px; height: 54px; bottom: 8px; }
+        .face .boek.een { left: 18px; }
+        .face .boek.twee { left: 80px; }
+        .face .boek.drie { right: 18px; }
+
+        .binnen {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+        }
+        .binnen img {
+            width: 52px;
+            height: 52px;
+        }
+        .binnen .zweef-schilderij { transform: translate3d(36px, 58px, 28px) rotateY(28deg); }
+        .binnen .zweef-sculptuur { width: 58px; height: 42px; transform: translate3d(108px, 78px, -18px) rotateY(-32deg); }
+        .binnen .zweef-boek { width: 36px; height: 50px; transform: translate3d(78px, 108px, 8px) rotateY(12deg); }
+
+        /* 3D posities – zelfde als de huidige kubus */
+        .front  { transform: translateZ(100px); }
+        .back   { transform: rotateY(180deg) translateZ(100px); }
+        .right  { transform: rotateY(90deg) translateZ(100px); }
+        .left   { transform: rotateY(-90deg) translateZ(100px); }
+        .top    { transform: rotateX(90deg) translateZ(100px); }
+        .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+        @keyframes rotate {
+            0%   { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
         }
 
         /* ————— LOGO ONDER ————— */
@@ -147,20 +245,75 @@
         </table>
     </nav>
 
-    <!-- GLAZEN KUBUS OP DE PLAATS VAN DE OUDE ROTERENDE KUBUS -->
+    <!-- GLAZEN CSS-KUBUS MET DEZELFDE LINK EN ROTATIE ALS DE HUIDIGE KUBUS -->
     <div class="stage">
-        <!-- Zelfde verwijzing als de huidige kubus op main: de hele kubus is één link -->
         <a href="projects/ai-en-het-genie.html"
            class="cube-link"
            target="_blank"
            rel="noopener noreferrer"
            aria-label="Meer informatie over projecten (opent in nieuwe tab)">
         </a>
-        <canvas id="kubus-canvas" aria-hidden="true"></canvas>
-        <p class="laden" id="laden">De glazen kubus wordt geladen…</p>
-        <p class="fout" id="fout" hidden></p>
-        <div class="fallback" id="fallback">
-            <p>De glazen kubus is hier niet beschikbaar.</p>
+
+        <div class="cube">
+            <div class="face front">
+                <img class="schilderij links" src="paintings/foto1.jpg" alt="Schilderij">
+                <img class="schilderij rechts" src="paintings/foto2.jpg" alt="Schilderij">
+                <img class="sculptuur links" src="sculptures/foto1.jpg" alt="Blue Knot on the Moon">
+                <img class="sculptuur rechts" src="sculptures/foto8.jpg" alt="Leeg Vierkant">
+                <img class="boek een" src="boeken/liefde-en-geweld/cover.webp" alt="Liefde en Geweld">
+                <img class="boek twee" src="boeken/filosofologie/cover.webp" alt="Filosofologie">
+                <img class="boek drie" src="books/foto2.jpg" alt="BlackBox">
+            </div>
+            <div class="face back">
+                <img class="schilderij links" src="paintings/foto5.jpg" alt="Schilderij">
+                <img class="schilderij rechts" src="paintings/foto6.jpg" alt="Schilderij">
+                <img class="sculptuur links" src="sculptures/foto5.jpg" alt="Voorstel AMARE">
+                <img class="sculptuur rechts" src="sculptures/foto9.jpg" alt="Weightless Sculptures">
+                <img class="boek een" src="boeken/the-art-of-nietzsche/cover.webp" alt="The Art of Nietzsche">
+                <img class="boek twee" src="boeken/gedichten-voor-altijd/cover.webp" alt="Gedichten Voor AlTijd">
+                <img class="boek drie" src="boeken/kunstwerken/cover.webp" alt="Kunstwerken">
+            </div>
+            <div class="face right">
+                <img class="schilderij links" src="paintings/foto3.jpg" alt="Schilderij">
+                <img class="schilderij rechts" src="paintings/foto4.jpg" alt="Schilderij">
+                <img class="sculptuur links" src="sculptures/foto2.jpg" alt="Grid for BlackBox">
+                <img class="sculptuur rechts" src="sculptures/foto4.jpg" alt="BlackBox on the Moon">
+                <img class="boek een" src="boeken/stalking-letters/cover.webp" alt="Stalking Letters">
+                <img class="boek twee" src="boeken/leeg-vierkant/cover.webp" alt="Leeg Vierkant">
+                <img class="boek drie" src="boeken/de-oorlog-van-mijn-vader/cover.webp" alt="De oorlog van mijn vader">
+            </div>
+            <div class="face left">
+                <img class="schilderij links" src="paintings/foto7.jpg" alt="Schilderij">
+                <img class="schilderij rechts" src="paintings/foto8.jpg" alt="Schilderij">
+                <img class="sculptuur links" src="sculptures/foto6.jpg" alt="Sculptuur met wasknijpers">
+                <img class="sculptuur rechts" src="sculptures/foto10.jpg" alt="Sculptuur Frévent">
+                <img class="boek een" src="boeken/over-de-grens/cover.webp" alt="Over de grens">
+                <img class="boek twee" src="boeken/hegel-tussen-samenvatting-en-gestalte/cover.webp" alt="Tussen Samenvatting en Gestalte">
+                <img class="boek drie" src="boeken/zoals-ik-dacht/cover.webp" alt="Zoals ik dacht">
+            </div>
+            <div class="face top">
+                <img class="schilderij links" src="paintings/foto9.jpg" alt="Schilderij">
+                <img class="schilderij rechts" src="paintings/foto10.jpg" alt="Schilderij">
+                <img class="sculptuur links" src="sculptures/foto3.jpg" alt="Ruimtelijk Kleursysteem">
+                <img class="sculptuur rechts" src="sculptures/foto7.jpg" alt="Ballet Leeg Vierkant">
+                <img class="boek een" src="boeken/body-visions/cover.webp" alt="Body Visions">
+                <img class="boek twee" src="boeken/aforismen/cover.webp" alt="Aforismen">
+                <img class="boek drie" src="boeken/asnieres-juli-2023/cover.webp" alt="Asnieres juli 2023">
+            </div>
+            <div class="face bottom">
+                <img class="schilderij links" src="paintings/foto11.jpg" alt="Schilderij">
+                <img class="schilderij rechts" src="paintings/foto12.jpg" alt="Schilderij">
+                <img class="sculptuur links" src="sculptures/Knot.jpg" alt="Blue Knot">
+                <img class="sculptuur rechts" src="sculptures/black Cube2.jpg" alt="BlackBox">
+                <img class="boek een" src="boeken/my-models-2016-2021/cover.webp" alt="My Models 2016-2021">
+                <img class="boek twee" src="boeken/comme-je-le-pensais/cover.webp" alt="Comme je le pensais">
+                <img class="boek drie" src="boeken/martin-jardin/cover.webp" alt="Martin Jardin">
+            </div>
+            <div class="binnen">
+                <img class="zweef-schilderij" src="paintings/foto1.jpg" alt="">
+                <img class="zweef-sculptuur" src="sculptures/foto9.jpg" alt="">
+                <img class="zweef-boek" src="boeken/liefde-en-geweld/cover.webp" alt="">
+            </div>
         </div>
     </div>
 
@@ -169,10 +322,5 @@
         <img src="stroom-logo.jpg" alt="Logo van Stroom" width="76" height="38">
     </div>
 
-    <noscript>
-        <p>Zet JavaScript aan om de roterende glazen kubus te zien. De werken blijven bereikbaar via de navigatie hierboven.</p>
-    </noscript>
-
-    <script type="module" src="js/glazen-kubus.js"></script>
 </body>
 </html>
