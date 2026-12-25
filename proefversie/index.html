@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+   <base href="https://sjardijn.com/">
+<!-- seo:start -->
+<title>Martin Sjardijn | Beeldend kunstenaar en schrijver</title>
+<meta name="description" content="Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.">
+<link rel="canonical" href="https://sjardijn.com/">
+<meta property="og:site_name" content="Martin Sjardijn">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Martin Sjardijn | Beeldend kunstenaar en schrijver">
+<meta property="og:description" content="Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.">
+<meta property="og:url" content="https://sjardijn.com/">
+<meta property="og:image" content="https://sjardijn.com/foto1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Martin Sjardijn | Beeldend kunstenaar en schrijver">
+<meta name="twitter:description" content="Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.">
+<meta name="twitter:image" content="https://sjardijn.com/foto1.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Martin Sjardijn","jobTitle":"beeldend kunstenaar","url":"https://sjardijn.com/","description":"Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.","birthDate":"1947","sameAs":["https://nl.wikipedia.org/wiki/Martin_Sjardijn","https://www.pulchri.nl/nl/kunstenaars/martin-sjardijn/","https://haagsekunstkring.nl/onze-leden/77/kunstenaar","https://www.haagsekunstenaars.nl/cv/665","https://www.instagram.com/martin_sjardijn/","https://www.facebook.com/msjardijn","https://www.youtube.com/@martinsjardijn","https://moongallery.eu/artist/martin-sjardijn/","https://www.saatchiart.com/account/collection/740555"]}</script>
+<!-- seo:end -->
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="author" content="Martin Sjardijn">
+    <link rel="icon" href="data:,">
+
+    <style>
+        /* GLOBALE RESET & BASIS */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #111 url('https://msjardijn.github.io/sculptures/fonds2g.jpg') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        /* TYPO & KOP */
+        header h1 { 
+            margin-left: 20px; 
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* ————— NAVIGATIE ————— */
+        nav {
+            position: relative;
+            z-index: 1000;
+            padding: 20px;
+            text-align: center;
+            background: none;
+        }
+        nav table {
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+        nav td { 
+            padding: 0 10px; 
+        }
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.2s, border-bottom 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 1px solid transparent;
+        }
+        nav a:hover {
+            color: gold;
+            border-bottom-color: gold;
+        }
+
+        /* ————— 3D KUBUS ————— */
+        .stage {
+            width: 200px;
+            height: 200px;
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            margin-left: -100px;
+            margin-top: -100px;
+            perspective: 800px;
+            z-index: 999;
+        }
+
+        .zoomlaag {
+            width: 200px;
+            height: 200px;
+            transform-origin: center center;
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 20s infinite linear;
+            pointer-events: auto;
+            cursor: grab;
+        }
+
+        .cube.sleept { cursor: grabbing; }
+
+        /* Pauze bij hover of tijdens slepen, zoomen of handmatig draaien */
+        .stage:hover .cube,
+        .cube.gepauzeerd {
+            animation-play-state: paused;
+        }
+
+        .kubus-knoppen {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 1002;
+        }
+        .kubus-knoppen button {
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(255,255,255,0.75);
+            border-radius: 18px;
+            background: rgba(8, 12, 20, 0.55);
+            color: white;
+            font-size: 1.15rem;
+            line-height: 1;
+        }
+        .kubus-knoppen button:hover {
+            color: gold;
+            border-color: gold;
+        }
+
+        /* GLAZEN VLAKKEN: half transparant, zodat de andere kanten zichtbaar blijven */
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            overflow: hidden;
+            box-sizing: border-box;
+            border: 1px solid rgba(232, 246, 255, 0.9);
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.34), rgba(186, 220, 240, 0.10) 42%, rgba(255,255,255,0.16)),
+                rgba(170, 210, 235, 0.12);
+            box-shadow:
+                inset 0 0 22px rgba(255,255,255,0.28),
+                inset 0 1px 0 rgba(255,255,255,0.7),
+                0 0 12px rgba(170, 220, 255, 0.28);
+            backface-visibility: visible;
+            transform-style: preserve-3d;
+        }
+
+        .face::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(118deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.06) 28%, transparent 46%);
+            pointer-events: none;
+        }
+
+        .face a.tegel {
+            position: absolute;
+            display: block;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+            background: rgba(20, 24, 30, 0.35);
+            backface-visibility: hidden;
+            transition: box-shadow 0.2s, border-color 0.2s, filter 0.2s;
+        }
+        .face a.tegel img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .face a.tegel:hover,
+        .face a.tegel:focus-visible {
+            border-color: gold;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.85);
+            filter: brightness(1.12);
+            z-index: 3;
+        }
+
+        .face .schilderij { width: 70px; height: 70px; top: 8px; }
+        .face .schilderij.links { left: 8px; }
+        .face .schilderij.rechts { right: 8px; }
+        .face .sculptuur { width: 62px; height: 46px; top: 84px; }
+        .face .sculptuur.links { left: 8px; }
+        .face .sculptuur.rechts { right: 8px; }
+        .face .boek { width: 40px; height: 54px; bottom: 8px; }
+        .face .boek.een { left: 18px; }
+        .face .boek.twee { left: 80px; }
+        .face .boek.drie { right: 18px; }
+
+        .binnen {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            pointer-events: none;
+        }
+        .binnen img {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            display: block;
+            border: 1px solid rgba(255,255,255,0.75);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+            background: rgba(20, 24, 30, 0.35);
+            backface-visibility: visible;
+            pointer-events: none;
+        }
+        .binnen .zweef-schilderij { transform: translate3d(36px, 58px, 28px) rotateY(28deg); }
+        .binnen .zweef-sculptuur { width: 58px; height: 42px; transform: translate3d(108px, 78px, -18px) rotateY(-32deg); }
+        .binnen .zweef-boek { width: 36px; height: 50px; transform: translate3d(78px, 108px, 8px) rotateY(12deg); }
+
+        /* 3D posities – zelfde als de huidige kubus */
+        .front  { transform: translateZ(100px); }
+        .back   { transform: rotateY(180deg) translateZ(100px); }
+        .right  { transform: rotateY(90deg) translateZ(100px); }
+        .left   { transform: rotateY(-90deg) translateZ(100px); }
+        .top    { transform: rotateX(90deg) translateZ(100px); }
+        .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+        @keyframes rotate {
+            0%   { transform: rotateX(0deg) rotateY(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* ————— LOGO ONDER ————— */
+        .logo-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+        .logo-bottom img {
+            display: block;
+            width: 76px;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .logo-bottom:hover {
+            opacity: 1;
+        }
+
+        a, button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HOOFDTITEL -->
+    <header>
+        <h1>MARTIN SJARDIJN</h1>
+    </header>
+
+    <!-- NAVIGATIEBALK -->
+    <nav>
+        <table cellspacing="2" cellpadding="2" border="0" align="center">
+            <tbody>
+                <tr>
+                    <td><a href="about/about.html">ABOUT</a></td>
+                    <td><a href="paintings/paintings.html">PAINTINGS</a></td>
+                    <td><a href="drawings/drawings.html">DRAWINGS</a></td>
+                    <td><a href="sculptures/sculptures.html">SCULPTURES</a></td>
+                    <td><a href="books/books.html">BOOKS</a></td>
+                    <td><a href="boeken/">FLIPBOOKS</a></td>
+                    <td><a href="writings/writings.html">WRITINGS</a></td>
+                    <td><a href="projects/projects.html">PROJECTS</a></td>
+                    <td><a href="links/links.html">LINKS</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </nav>
+
+    <!-- GLAZEN CSS-KUBUS: elke tegel op de buitenwand opent de eigen afbeelding -->
+    <div class="stage" id="stage">
+        <div class="zoomlaag" id="zoomlaag">
+        <div class="cube" id="cube">
+            <div class="face front">
+                <a class="tegel schilderij links" href="paintings/foto1.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de voorzijde"><img src="paintings/foto1.jpg" alt="Schilderij op de voorzijde"></a>
+                <a class="tegel schilderij rechts" href="paintings/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de voorzijde"><img src="paintings/foto2.jpg" alt="Schilderij op de voorzijde"></a>
+                <a class="tegel sculptuur links" href="sculptures/foto1.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Blue Knot on the Moon"><img src="sculptures/foto1.jpg" alt="Blue Knot on the Moon"></a>
+                <a class="tegel sculptuur rechts" href="sculptures/foto8.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Leeg Vierkant"><img src="sculptures/foto8.jpg" alt="Leeg Vierkant"></a>
+                <a class="tegel boek een" href="boeken/liefde-en-geweld/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Liefde en Geweld"><img src="boeken/liefde-en-geweld/cover.webp" alt="Liefde en Geweld"></a>
+                <a class="tegel boek twee" href="boeken/filosofologie/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Filosofologie"><img src="boeken/filosofologie/cover.webp" alt="Filosofologie"></a>
+                <a class="tegel boek drie" href="books/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open de afbeelding van het boek BlackBox"><img src="books/foto2.jpg" alt="BlackBox"></a>
+            </div>
+            <div class="face back">
+                <a class="tegel schilderij links" href="paintings/foto5.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de achterzijde"><img src="paintings/foto5.jpg" alt="Schilderij op de achterzijde"></a>
+                <a class="tegel schilderij rechts" href="paintings/foto6.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de achterzijde"><img src="paintings/foto6.jpg" alt="Schilderij op de achterzijde"></a>
+                <a class="tegel sculptuur links" href="sculptures/foto5.jpg" target="_blank" rel="noopener noreferrer" title="Open het sculptuurvoorstel voor AMARE"><img src="sculptures/foto5.jpg" alt="Voorstel AMARE"></a>
+                <a class="tegel sculptuur rechts" href="sculptures/foto9.jpg" target="_blank" rel="noopener noreferrer" title="Open de Weightless Sculptures"><img src="sculptures/foto9.jpg" alt="Weightless Sculptures"></a>
+                <a class="tegel boek een" href="boeken/the-art-of-nietzsche/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van The Art of Nietzsche"><img src="boeken/the-art-of-nietzsche/cover.webp" alt="The Art of Nietzsche"></a>
+                <a class="tegel boek twee" href="boeken/gedichten-voor-altijd/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Gedichten Voor AlTijd"><img src="boeken/gedichten-voor-altijd/cover.webp" alt="Gedichten Voor AlTijd"></a>
+                <a class="tegel boek drie" href="boeken/kunstwerken/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Kunstwerken"><img src="boeken/kunstwerken/cover.webp" alt="Kunstwerken"></a>
+            </div>
+            <div class="face right">
+                <a class="tegel schilderij links" href="paintings/foto3.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de rechterzijde"><img src="paintings/foto3.jpg" alt="Schilderij op de rechterzijde"></a>
+                <a class="tegel schilderij rechts" href="paintings/foto4.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de rechterzijde"><img src="paintings/foto4.jpg" alt="Schilderij op de rechterzijde"></a>
+                <a class="tegel sculptuur links" href="sculptures/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open Grid for BlackBox at MoonGallery"><img src="sculptures/foto2.jpg" alt="Grid for BlackBox"></a>
+                <a class="tegel sculptuur rechts" href="sculptures/foto4.jpg" target="_blank" rel="noopener noreferrer" title="Open BlackBox on the Moon"><img src="sculptures/foto4.jpg" alt="BlackBox on the Moon"></a>
+                <a class="tegel boek een" href="boeken/stalking-letters/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Stalking Letters"><img src="boeken/stalking-letters/cover.webp" alt="Stalking Letters"></a>
+                <a class="tegel boek twee" href="boeken/leeg-vierkant/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Leeg Vierkant"><img src="boeken/leeg-vierkant/cover.webp" alt="Leeg Vierkant"></a>
+                <a class="tegel boek drie" href="boeken/de-oorlog-van-mijn-vader/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van De oorlog van mijn vader"><img src="boeken/de-oorlog-van-mijn-vader/cover.webp" alt="De oorlog van mijn vader"></a>
+            </div>
+            <div class="face left">
+                <a class="tegel schilderij links" href="paintings/foto7.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de linkerzijde"><img src="paintings/foto7.jpg" alt="Schilderij op de linkerzijde"></a>
+                <a class="tegel schilderij rechts" href="paintings/foto8.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de linkerzijde"><img src="paintings/foto8.jpg" alt="Schilderij op de linkerzijde"></a>
+                <a class="tegel sculptuur links" href="sculptures/foto6.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur met wasknijpers en schelp"><img src="sculptures/foto6.jpg" alt="Sculptuur met wasknijpers"></a>
+                <a class="tegel sculptuur rechts" href="sculptures/foto10.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur in Frévent"><img src="sculptures/foto10.jpg" alt="Sculptuur Frévent"></a>
+                <a class="tegel boek een" href="boeken/over-de-grens/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Over de grens"><img src="boeken/over-de-grens/cover.webp" alt="Over de grens"></a>
+                <a class="tegel boek twee" href="boeken/hegel-tussen-samenvatting-en-gestalte/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Tussen Samenvatting en Gestalte"><img src="boeken/hegel-tussen-samenvatting-en-gestalte/cover.webp" alt="Tussen Samenvatting en Gestalte"></a>
+                <a class="tegel boek drie" href="boeken/zoals-ik-dacht/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Zoals ik dacht"><img src="boeken/zoals-ik-dacht/cover.webp" alt="Zoals ik dacht"></a>
+            </div>
+            <div class="face top">
+                <a class="tegel schilderij links" href="paintings/foto9.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de bovenkant"><img src="paintings/foto9.jpg" alt="Schilderij op de bovenkant"></a>
+                <a class="tegel schilderij rechts" href="paintings/foto10.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de bovenkant"><img src="paintings/foto10.jpg" alt="Schilderij op de bovenkant"></a>
+                <a class="tegel sculptuur links" href="sculptures/foto3.jpg" target="_blank" rel="noopener noreferrer" title="Open Ruimtelijk Kleursysteem"><img src="sculptures/foto3.jpg" alt="Ruimtelijk Kleursysteem"></a>
+                <a class="tegel sculptuur rechts" href="sculptures/foto7.jpg" target="_blank" rel="noopener noreferrer" title="Open Ballet Leeg Vierkant"><img src="sculptures/foto7.jpg" alt="Ballet Leeg Vierkant"></a>
+                <a class="tegel boek een" href="boeken/body-visions/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Body Visions"><img src="boeken/body-visions/cover.webp" alt="Body Visions"></a>
+                <a class="tegel boek twee" href="boeken/aforismen/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Aforismen"><img src="boeken/aforismen/cover.webp" alt="Aforismen"></a>
+                <a class="tegel boek drie" href="boeken/asnieres-juli-2023/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Asnières juli 2023"><img src="boeken/asnieres-juli-2023/cover.webp" alt="Asnieres juli 2023"></a>
+            </div>
+            <div class="face bottom">
+                <a class="tegel schilderij links" href="paintings/foto11.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de onderkant"><img src="paintings/foto11.jpg" alt="Schilderij op de onderkant"></a>
+                <a class="tegel schilderij rechts" href="paintings/foto12.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de onderkant"><img src="paintings/foto12.jpg" alt="Schilderij op de onderkant"></a>
+                <a class="tegel sculptuur links" href="sculptures/Knot.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Blue Knot"><img src="sculptures/Knot.jpg" alt="Blue Knot"></a>
+                <a class="tegel sculptuur rechts" href="sculptures/black Cube2.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur BlackBox"><img src="sculptures/black Cube2.jpg" alt="BlackBox"></a>
+                <a class="tegel boek een" href="boeken/my-models-2016-2021/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van My Models 2016-2021"><img src="boeken/my-models-2016-2021/cover.webp" alt="My Models 2016-2021"></a>
+                <a class="tegel boek twee" href="boeken/comme-je-le-pensais/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Comme je le pensais"><img src="boeken/comme-je-le-pensais/cover.webp" alt="Comme je le pensais"></a>
+                <a class="tegel boek drie" href="boeken/martin-jardin/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Martin Jardin"><img src="boeken/martin-jardin/cover.webp" alt="Martin Jardin"></a>
+            </div>
+            <div class="binnen">
+                <img class="zweef-schilderij" src="paintings/foto1.jpg" alt="">
+                <img class="zweef-sculptuur" src="sculptures/foto9.jpg" alt="">
+                <img class="zweef-boek" src="boeken/liefde-en-geweld/cover.webp" alt="">
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="kubus-knoppen" aria-label="Kubus bedienen">
+        <button type="button" id="zoom-uit" aria-label="Uitzoomen">−</button>
+        <button type="button" id="zoom-reset" aria-label="Herstel grootte en rotatie">↺</button>
+        <button type="button" id="zoom-in" aria-label="Inzoomen">+</button>
+    </div>
+
+    <!-- VASTE LOGO ONDERLINKS -->
+    <div class="logo-bottom">
+        <img src="stroom-logo.jpg" alt="Logo van Stroom" width="76" height="38">
+    </div>
+
+    <script>
+    (function () {
+        var stage = document.getElementById("stage");
+        var zoomlaag = document.getElementById("zoomlaag");
+        var cube = document.getElementById("cube");
+        var schaal = 1;
+        var handmatig = false;
+        var sleept = false;
+        var bewogen = false;
+        var startX = 0;
+        var startY = 0;
+        var hoekX = 0;
+        var hoekY = 0;
+        var laatsteX = 0;
+        var laatsteY = 0;
+
+        function zetSchaal(waarde) {
+            schaal = Math.min(2.8, Math.max(0.8, waarde));
+            zoomlaag.style.transform = "scale(" + schaal.toFixed(2) + ")";
+        }
+
+        function huidigeHoek() {
+            var anim = cube.getAnimations()[0];
+            var tijd = anim && anim.currentTime ? Number(anim.currentTime) : 0;
+            return ((tijd % 20000) / 20000) * 360;
+        }
+
+        function startHandmatig() {
+            if (handmatig) return;
+            var hoek = huidigeHoek();
+            hoekX = hoek;
+            hoekY = hoek;
+            handmatig = true;
+            cube.classList.add("gepauzeerd");
+            cube.style.animation = "none";
+            cube.style.transform = "rotateX(" + hoekX + "deg) rotateY(" + hoekY + "deg)";
+        }
+
+        function tekenHandmatig() {
+            cube.style.transform = "rotateX(" + hoekX + "deg) rotateY(" + hoekY + "deg)";
+        }
+
+        document.getElementById("zoom-in").addEventListener("click", function () {
+            zetSchaal(schaal + 0.2);
+        });
+        document.getElementById("zoom-uit").addEventListener("click", function () {
+            zetSchaal(schaal - 0.2);
+        });
+        document.getElementById("zoom-reset").addEventListener("click", function () {
+            schaal = 1;
+            zoomlaag.style.transform = "scale(1)";
+            handmatig = false;
+            sleept = false;
+            cube.classList.remove("gepauzeerd", "sleept");
+            cube.style.animation = "";
+            cube.style.transform = "";
+        });
+
+        stage.addEventListener("wheel", function (event) {
+            event.preventDefault();
+            zetSchaal(schaal + (event.deltaY < 0 ? 0.12 : -0.12));
+        }, { passive: false });
+
+        stage.addEventListener("pointerdown", function (event) {
+            if (event.button !== 0) return;
+            sleept = true;
+            bewogen = false;
+            startX = laatsteX = event.clientX;
+            startY = laatsteY = event.clientY;
+            cube.classList.add("sleept");
+            stage.setPointerCapture(event.pointerId);
+        });
+
+        stage.addEventListener("pointermove", function (event) {
+            if (!sleept) return;
+            var dx = event.clientX - startX;
+            var dy = event.clientY - startY;
+            if (!bewogen && Math.hypot(dx, dy) > 5) {
+                bewogen = true;
+                startHandmatig();
+            }
+            if (!bewogen) return;
+            hoekY += (event.clientX - laatsteX) * 0.45;
+            hoekX -= (event.clientY - laatsteY) * 0.45;
+            laatsteX = event.clientX;
+            laatsteY = event.clientY;
+            tekenHandmatig();
+        });
+
+        function stopSlepen() {
+            sleept = false;
+            cube.classList.remove("sleept");
+        }
+        stage.addEventListener("pointerup", stopSlepen);
+        stage.addEventListener("pointercancel", stopSlepen);
+
+        cube.addEventListener("click", function (event) {
+            if (!bewogen) return;
+            event.preventDefault();
+            event.stopPropagation();
+            bewogen = false;
+        }, true);
+    })();
+    </script>
+
+</body>
+</html>
