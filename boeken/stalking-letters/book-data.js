@@ -4,10 +4,10 @@ window.BOOK_DATA={
  "description": "Brieven aan  Olga",
  "pageWidth": 450,
  "pageHeight": 675,
- "pageCount": 523,
+ "pageCount": 569,
  "chunk": 40,
- "chunks": 14,
- "contentPages": 522,
+ "chunks": 15,
+ "contentPages": 568,
  "hasBack": true,
  "layout": 0,
  "fonts": {
