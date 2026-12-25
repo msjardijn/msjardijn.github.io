@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- seo:start -->
+<title>Martin Sjardijn | Beeldend kunstenaar en schrijver</title>
+<meta name="description" content="Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.">
+<link rel="canonical" href="https://sjardijn.com/">
+<meta property="og:site_name" content="Martin Sjardijn">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Martin Sjardijn | Beeldend kunstenaar en schrijver">
+<meta property="og:description" content="Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.">
+<meta property="og:url" content="https://sjardijn.com/">
+<meta property="og:image" content="https://sjardijn.com/foto1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Martin Sjardijn | Beeldend kunstenaar en schrijver">
+<meta name="twitter:description" content="Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.">
+<meta name="twitter:image" content="https://sjardijn.com/foto1.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Martin Sjardijn","jobTitle":"beeldend kunstenaar","url":"https://sjardijn.com/","description":"Website van Martin Sjardijn, beeldend kunstenaar en schrijver. Schilderijen, tekeningen, sculpturen en boeken, waaronder Liefde en geweld. Geboren in 1947.","birthDate":"1947","sameAs":["https://nl.wikipedia.org/wiki/Martin_Sjardijn","https://www.pulchri.nl/nl/kunstenaars/martin-sjardijn/","https://haagsekunstkring.nl/onze-leden/77/kunstenaar","https://www.haagsekunstenaars.nl/cv/665","https://www.instagram.com/martin_sjardijn/","https://www.facebook.com/msjardijn","https://www.youtube.com/@martinsjardijn","https://moongallery.eu/artist/martin-sjardijn/","https://www.saatchiart.com/account/collection/740555"]}</script>
+<!-- seo:end -->
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="author" content="Martin Sjardijn">
+    <link rel="stylesheet" href="css/glazen-kubus.css">
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+    </script>
+
+    <style>
+        /* GLOBALE RESET & BASIS */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #111 url('sculptures/fonds2g.jpg') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        /* TYPO & KOP */
+        header h1 { 
+            margin-left: 20px; 
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        /* ————— NAVIGATIE ————— */
+        nav {
+            position: relative;
+            z-index: 1000;
+            padding: 20px;
+            text-align: center;
+            background: none;
+        }
+        nav table {
+            margin: 0 auto;
+            border-collapse: collapse;
+        }
+        nav td { 
+            padding: 0 10px; 
+        }
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.2s, border-bottom 0.2s;
+            padding-bottom: 4px;
+            border-bottom: 1px solid transparent;
+        }
+        nav a:hover {
+            color: gold;
+            border-bottom-color: gold;
+        }
+
+        /* ————— 3D KUBUS ————— */
+        .stage {
+            width: min(78vw, 520px);
+            height: min(78vw, 520px);
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            margin-left: calc(min(78vw, 520px) / -2);
+            margin-top: calc(min(78vw, 520px) / -2);
+            z-index: 999;
+        }
+
+        /* ————— LOGO ONDER ————— */
+        .logo-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            opacity: 0.9;
+            transition: opacity 0.2s;
+        }
+        .logo-bottom img {
+            display: block;
+            width: 76px;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .logo-bottom:hover {
+            opacity: 1;
+        }
+
+        a, button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HOOFDTITEL -->
+    <header>
+        <h1>MARTIN SJARDIJN</h1>
+    </header>
+
+    <!-- NAVIGATIEBALK -->
+    <nav>
+        <table cellspacing="2" cellpadding="2" border="0" align="center">
+            <tbody>
+                <tr>
+                    <td><a href="about/about.html">ABOUT</a></td>
+                    <td><a href="paintings/paintings.html">PAINTINGS</a></td>
+                    <td><a href="drawings/drawings.html">DRAWINGS</a></td>
+                    <td><a href="sculptures/sculptures.html">SCULPTURES</a></td>
+                    <td><a href="books/books.html">BOOKS</a></td>
+                    <td><a href="boeken/">FLIPBOOKS</a></td>
+                    <td><a href="writings/writings.html">WRITINGS</a></td>
+                    <td><a href="projects/projects.html">PROJECTS</a></td>
+                    <td><a href="links/links.html">LINKS</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </nav>
+
+    <!-- GLAZEN KUBUS OP DE PLAATS VAN DE OUDE ROTERENDE KUBUS -->
+    <div class="stage">
+        <canvas id="kubus-canvas" aria-label="Roterende glazen kubus met werken van Martin Sjardijn"></canvas>
+        <p class="laden" id="laden">De glazen kubus wordt geladen…</p>
+        <p class="fout" id="fout" hidden></p>
+        <div class="fallback" id="fallback">
+            <p>De interactieve kubus is hier niet beschikbaar.</p>
+            <div class="raster">
+                <a href="paintings/paintings.html"><img src="paintings/foto1.jpg" alt="Schilderij van Martin Sjardijn"></a>
+                <a href="sculptures/sculptures.html"><img src="sculptures/foto1.jpg" alt="Blue Knot on the Moon"></a>
+                <a href="boeken/liefde-en-geweld/index.html"><img src="boeken/liefde-en-geweld/cover.webp" alt="Omslag Liefde en Geweld"></a>
+                <a href="projects/ai-en-het-genie.html"><img src="foto1.jpg" alt="AI en het Genie"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-titel">
+        <div class="kaart">
+            <img src="foto1.jpg" alt="">
+            <p class="soort"></p>
+            <h2 id="overlay-titel"></h2>
+            <p class="beschrijving"></p>
+            <div class="acties">
+                <a class="knop naar-pagina" href="index.html">Bekijk de pagina</a>
+                <button type="button" class="knop sluiten">Sluiten</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VASTE LOGO ONDERLINKS -->
+    <div class="logo-bottom">
+        <img src="stroom-logo.jpg" alt="Logo van Stroom" width="76" height="38">
+    </div>
+
+    <noscript>
+        <p>Zet JavaScript aan om de roterende glazen kubus te zien. De werken blijven bereikbaar via de navigatie hierboven.</p>
+    </noscript>
+
+    <script type="module" src="js/glazen-kubus.js"></script>
+</body>
+</html>

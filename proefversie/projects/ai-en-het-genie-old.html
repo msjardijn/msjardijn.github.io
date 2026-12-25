@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<!-- seo:start -->
+<title>AI en het Genie, oudere loop | Martin Sjardijn, kunstenaar</title>
+<meta name="description" content="Oudere pagina van AI en het Genie van Martin Sjardijn, met loop en navigator. De actuele projectpagina staat bij de Haagse Kunstkring. Geboren in 1947.">
+<link rel="canonical" href="https://sjardijn.com/projects/ai-en-het-genie.html">
+<meta property="og:site_name" content="Martin Sjardijn">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="AI en het Genie, oudere loop | Martin Sjardijn, kunstenaar">
+<meta property="og:description" content="Oudere pagina van AI en het Genie van Martin Sjardijn, met loop en navigator. De actuele projectpagina staat bij de Haagse Kunstkring. Geboren in 1947.">
+<meta property="og:url" content="https://sjardijn.com/projects/ai-en-het-genie.html">
+<meta property="og:image" content="https://sjardijn.com/sculptures/fonds2g.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI en het Genie, oudere loop | Martin Sjardijn, kunstenaar">
+<meta name="twitter:description" content="Oudere pagina van AI en het Genie van Martin Sjardijn, met loop en navigator. De actuele projectpagina staat bij de Haagse Kunstkring. Geboren in 1947.">
+<meta name="twitter:image" content="https://sjardijn.com/sculptures/fonds2g.jpg">
+<meta name="robots" content="noindex, follow">
+<!-- seo:end -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        :root {
+            --bg-color: #000000;
+            --accent-color: #00FF41; 
+            --body-text: #e0e0e0;
+            --font-header: 'Courier New', Courier, monospace;
+            --font-body: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #ffffff;
+            font-family: var(--font-body);
+            overflow: hidden;
+        }
+
+        #auto-scroll-wrapper {
+            position: absolute;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            will-change: transform;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-family: var(--font-header);
+            font-size: clamp(2rem, 8vw, 4rem);
+            letter-spacing: 12px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin: 0;
+        }
+
+        section {
+            padding: 60px 10%;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        p { font-size: 1.5rem; line-height: 1.8; margin-bottom: 30px; text-align: justify; color: var(--body-text); }
+
+        /* DE HYPERLINK TUSSEN DE LOOPS */
+        .loop-spacer {
+            height: 100vh; /* Vult het scherm tussen de teksten */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #0a0a0a 0%, #000 70%);
+            width: 100%;
+        }
+
+        .nav-link {
+            font-family: var(--font-header);
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 2rem;
+            border: 2px solid var(--accent-color);
+            padding: 20px 40px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-link:hover {
+            background: var(--accent-color);
+            color: #000;
+            box-shadow: 0 0 30px var(--accent-color);
+        }
+
+        .nav-info {
+            margin-top: 20px;
+            color: #888;
+            font-family: var(--font-header);
+        }
+
+        h2 { font-family: var(--font-header); color: var(--accent-color); text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<div id="auto-scroll-wrapper">
+    <div id="content-block">
+        <header>
+            <h1>AI en het Genie</h1>
+            <p style="font-family: var(--font-header); color: var(--accent-color); letter-spacing: 3px;">EXPOSITIE 7 MAART 2026</p>
+        </header>
+
+        <section>
+            <h2>Het Concept</h2>
+            <p>In een tijd waarin algoritmes de taal overnemen, stelt dit project de vraag: wat blijft er over van het menselijke 'Genie'?</p>
+            <p>Terwijl AI-modellen slechts bestaande taal combineren en genereren uit het verleden, incarneert de kunstenaar het <strong>Nu</strong>.</p>
+        </section>
+
+        </div>
+
+    <div class="loop-spacer">
+        <a href="scrolling.html" class="nav-link">OPEN TEKST ARCHIEF</a>
+        <p class="nav-info">Klik hier om alle scrolling bestanden te activeren</p>
+    </div>
+</div>
+
+<script>
+    const wrapper = document.getElementById('auto-scroll-wrapper');
+    const content = document.getElementById('content-block');
+    const spacer = document.querySelector('.loop-spacer');
+
+    // Dupliceer de inhoud voor naadloze loop
+    const cloneContent = content.cloneNode(true);
+    const cloneSpacer = spacer.cloneNode(true);
+    wrapper.appendChild(cloneContent);
+    wrapper.appendChild(cloneSpacer);
+
+    let scrollPos = 0;
+    let isPaused = false;
+    const speed = 0.8;
+
+    function playScroll() {
+        if (!isPaused) {
+            scrollPos -= speed;
+            wrapper.style.transform = `translateY(${scrollPos}px)`;
+
+            // Reset loop wanneer de eerste set (tekst + spacer) voorbij is
+            // We gebruiken de totale hoogte van content + spacer
+            const loopHeight = content.offsetHeight + spacer.offsetHeight;
+            if (Math.abs(scrollPos) >= loopHeight) {
+                scrollPos = 0;
+            }
+        }
+        requestAnimationFrame(playScroll);
+    }
+
+    // Pauzeer bij muis over het scherm
+    window.addEventListener('mouseenter', () => isPaused = true);
+    window.addEventListener('mouseleave', () => isPaused = false);
+
+    window.onload = () => {
+        playScroll();
+    };
+</script>
+
+</body>
+</html>
