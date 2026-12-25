@@ -103,18 +103,11 @@
             height: 100%;
             position: relative;
             transform-style: preserve-3d;
-            animation: rotate 20s infinite linear;
             pointer-events: auto;
             cursor: grab;
         }
 
         .cube.sleept { cursor: grabbing; }
-
-        /* Pauze bij hover of tijdens slepen, zoomen of handmatig draaien */
-        .stage:hover .cube,
-        .cube.gepauzeerd {
-            animation-play-state: paused;
-        }
 
         .kubus-knoppen {
             position: fixed;
@@ -243,11 +236,6 @@
         .left   { transform: rotateY(-90deg) translateZ(100px); }
         .top    { transform: rotateX(90deg) translateZ(100px); }
         .bottom { transform: rotateX(-90deg) translateZ(100px); }
-
-        @keyframes rotate {
-            0%   { transform: rotateX(0deg) rotateY(0deg); }
-            100% { transform: rotateX(360deg) rotateY(360deg); }
-        }
 
         /* ————— LOGO ONDER ————— */
         .logo-bottom {
@@ -383,8 +371,8 @@
         var zoomlaag = document.getElementById("zoomlaag");
         var cube = document.getElementById("cube");
         var schaal = 1;
-        var handmatig = false;
         var sleept = false;
+        var zweeft = false;
         var bewogen = false;
         var startX = 0;
         var startY = 0;
@@ -394,6 +382,9 @@
         var laatsteY = 0;
         var pointerId = null;
         var gevangen = false;
+        var vorigeTijd = null;
+        var laatsteAanwijzer = "mouse";
+        var GRADEN_PER_SEC = 18;
         var vlakken = cube.querySelectorAll(".face");
 
         function zetSchaal(waarde) {
@@ -424,25 +415,23 @@
             }
         }
 
-        function huidigeHoek() {
-            var anim = cube.getAnimations()[0];
-            var tijd = anim && anim.currentTime ? Number(anim.currentTime) : 0;
-            return ((tijd % 20000) / 20000) * 360;
-        }
-
-        function startHandmatig() {
-            if (handmatig) return;
-            var hoek = huidigeHoek();
-            hoekX = hoek;
-            hoekY = hoek;
-            handmatig = true;
-            cube.classList.add("gepauzeerd");
-            cube.style.animation = "none";
+        function teken() {
             cube.style.transform = "rotateX(" + hoekX + "deg) rotateY(" + hoekY + "deg)";
         }
 
-        function tekenHandmatig() {
-            cube.style.transform = "rotateX(" + hoekX + "deg) rotateY(" + hoekY + "deg)";
+        function magAutomatischDraaien() {
+            return !sleept && !zweeft;
+        }
+
+        function onthoudAanwijzer(event) {
+            if (event && event.pointerType) laatsteAanwijzer = event.pointerType;
+        }
+
+        function zetZweeft(waarde, event) {
+            onthoudAanwijzer(event);
+            if (event && event.pointerType === "touch") return;
+            if (laatsteAanwijzer === "touch") return;
+            zweeft = waarde;
         }
 
         document.getElementById("zoom-in").addEventListener("click", function () {
@@ -454,11 +443,11 @@
         document.getElementById("zoom-reset").addEventListener("click", function () {
             schaal = 1;
             zoomlaag.style.transform = "scale(1)";
-            handmatig = false;
             sleept = false;
-            cube.classList.remove("gepauzeerd", "sleept");
-            cube.style.animation = "";
-            cube.style.transform = "";
+            hoekX = 0;
+            hoekY = 0;
+            cube.classList.remove("sleept");
+            teken();
         });
 
         stage.addEventListener("wheel", function (event) {
@@ -468,6 +457,7 @@
 
         stage.addEventListener("pointerdown", function (event) {
             if (event.button !== 0) return;
+            onthoudAanwijzer(event);
             sleept = true;
             bewogen = false;
             gevangen = false;
@@ -483,7 +473,6 @@
             var dy = event.clientY - startY;
             if (!bewogen && Math.hypot(dx, dy) > 5) {
                 bewogen = true;
-                startHandmatig();
                 if (!gevangen && pointerId != null) {
                     stage.setPointerCapture(pointerId);
                     gevangen = true;
@@ -494,12 +483,13 @@
             hoekX -= (event.clientY - laatsteY) * 0.45;
             laatsteX = event.clientX;
             laatsteY = event.clientY;
-            tekenHandmatig();
+            teken();
             werkVoorkantenBij();
         }
         window.addEventListener("pointermove", volgSleep);
 
-        function stopSlepen() {
+        function stopSlepen(event) {
+            onthoudAanwijzer(event);
             sleept = false;
             cube.classList.remove("sleept");
             if (gevangen && pointerId != null && stage.hasPointerCapture(pointerId)) {
@@ -507,12 +497,39 @@
             }
             gevangen = false;
             pointerId = null;
+            if (event && event.pointerType === "touch") {
+                zweeft = false;
+            } else if (event && typeof event.clientX === "number") {
+                var onder = document.elementFromPoint(event.clientX, event.clientY);
+                zweeft = !!(onder && stage.contains(onder));
+            } else {
+                zweeft = stage.matches(":hover");
+            }
             if (bewogen) {
                 setTimeout(function () { bewogen = false; }, 0);
             }
         }
         window.addEventListener("pointerup", stopSlepen);
+        window.addEventListener("pointercancel", stopSlepen);
         stage.addEventListener("pointercancel", stopSlepen);
+
+        stage.addEventListener("pointerenter", function (event) {
+            zetZweeft(true, event);
+        });
+        stage.addEventListener("pointerleave", function (event) {
+            zetZweeft(false, event);
+        });
+        stage.addEventListener("mouseenter", function () {
+            if (laatsteAanwijzer === "touch") return;
+            zweeft = true;
+        });
+        stage.addEventListener("mouseleave", function () {
+            if (laatsteAanwijzer === "touch") {
+                zweeft = false;
+                return;
+            }
+            zweeft = false;
+        });
 
         stage.addEventListener("dragstart", function (event) {
             event.preventDefault();
@@ -525,10 +542,22 @@
             bewogen = false;
         }, true);
 
-        function lus() {
+        function lus(tijd) {
+            if (vorigeTijd == null) vorigeTijd = tijd;
+            var delta = Math.min(0.1, Math.max(0, (tijd - vorigeTijd) / 1000));
+            vorigeTijd = tijd;
+            if (magAutomatischDraaien()) {
+                hoekX += GRADEN_PER_SEC * delta;
+                hoekY += GRADEN_PER_SEC * delta;
+                teken();
+            }
             werkVoorkantenBij();
             requestAnimationFrame(lus);
         }
+        if (window.matchMedia("(hover: hover)").matches) {
+            zweeft = stage.matches(":hover");
+        }
+        teken();
         werkVoorkantenBij();
         requestAnimationFrame(lus);
     })();
