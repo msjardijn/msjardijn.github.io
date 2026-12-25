@@ -145,7 +145,7 @@
             position: absolute;
             width: 200px;
             height: 200px;
-            overflow: hidden;
+            overflow: visible;
             box-sizing: border-box;
             border: 1px solid rgba(232, 246, 255, 0.9);
             background:
@@ -157,6 +157,10 @@
                 0 0 12px rgba(170, 220, 255, 0.28);
             backface-visibility: visible;
             transform-style: preserve-3d;
+            pointer-events: none;
+        }
+        .face.voorkant {
+            pointer-events: auto;
         }
 
         .face::after {
@@ -175,7 +179,12 @@
             box-shadow: 0 1px 4px rgba(0,0,0,0.35);
             background: rgba(20, 24, 30, 0.35);
             backface-visibility: hidden;
+            pointer-events: none;
+            -webkit-user-drag: none;
             transition: box-shadow 0.2s, border-color 0.2s, filter 0.2s;
+        }
+        .face.voorkant a.tegel {
+            pointer-events: auto;
         }
         .face a.tegel img {
             display: block;
@@ -183,6 +192,7 @@
             height: 100%;
             object-fit: cover;
             pointer-events: none;
+            -webkit-user-drag: none;
         }
         .face a.tegel:hover,
         .face a.tegel:focus-visible {
@@ -294,63 +304,63 @@
         <div class="zoomlaag" id="zoomlaag">
         <div class="cube" id="cube">
             <div class="face front">
-                <a class="tegel schilderij links" href="paintings/foto1.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de voorzijde"><img src="paintings/foto1.jpg" alt="Schilderij op de voorzijde"></a>
-                <a class="tegel schilderij rechts" href="paintings/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de voorzijde"><img src="paintings/foto2.jpg" alt="Schilderij op de voorzijde"></a>
-                <a class="tegel sculptuur links" href="sculptures/foto1.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Blue Knot on the Moon"><img src="sculptures/foto1.jpg" alt="Blue Knot on the Moon"></a>
-                <a class="tegel sculptuur rechts" href="sculptures/foto8.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Leeg Vierkant"><img src="sculptures/foto8.jpg" alt="Leeg Vierkant"></a>
-                <a class="tegel boek een" href="boeken/liefde-en-geweld/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Liefde en Geweld"><img src="boeken/liefde-en-geweld/cover.webp" alt="Liefde en Geweld"></a>
-                <a class="tegel boek twee" href="boeken/filosofologie/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Filosofologie"><img src="boeken/filosofologie/cover.webp" alt="Filosofologie"></a>
-                <a class="tegel boek drie" href="books/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open de afbeelding van het boek BlackBox"><img src="books/foto2.jpg" alt="BlackBox"></a>
+                <a draggable="false" class="tegel schilderij links" href="paintings/foto1.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de voorzijde"><img draggable="false" src="paintings/foto1.jpg" alt="Schilderij op de voorzijde"></a>
+                <a draggable="false" class="tegel schilderij rechts" href="paintings/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de voorzijde"><img draggable="false" src="paintings/foto2.jpg" alt="Schilderij op de voorzijde"></a>
+                <a draggable="false" class="tegel sculptuur links" href="sculptures/foto1.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Blue Knot on the Moon"><img draggable="false" src="sculptures/foto1.jpg" alt="Blue Knot on the Moon"></a>
+                <a draggable="false" class="tegel sculptuur rechts" href="sculptures/foto8.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Leeg Vierkant"><img draggable="false" src="sculptures/foto8.jpg" alt="Leeg Vierkant"></a>
+                <a draggable="false" class="tegel boek een" href="boeken/liefde-en-geweld/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Liefde en Geweld"><img draggable="false" src="boeken/liefde-en-geweld/cover.webp" alt="Liefde en Geweld"></a>
+                <a draggable="false" class="tegel boek twee" href="boeken/filosofologie/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Filosofologie"><img draggable="false" src="boeken/filosofologie/cover.webp" alt="Filosofologie"></a>
+                <a draggable="false" class="tegel boek drie" href="books/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open de afbeelding van het boek BlackBox"><img draggable="false" src="books/foto2.jpg" alt="BlackBox"></a>
             </div>
             <div class="face back">
-                <a class="tegel schilderij links" href="paintings/foto5.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de achterzijde"><img src="paintings/foto5.jpg" alt="Schilderij op de achterzijde"></a>
-                <a class="tegel schilderij rechts" href="paintings/foto6.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de achterzijde"><img src="paintings/foto6.jpg" alt="Schilderij op de achterzijde"></a>
-                <a class="tegel sculptuur links" href="sculptures/foto5.jpg" target="_blank" rel="noopener noreferrer" title="Open het sculptuurvoorstel voor AMARE"><img src="sculptures/foto5.jpg" alt="Voorstel AMARE"></a>
-                <a class="tegel sculptuur rechts" href="sculptures/foto9.jpg" target="_blank" rel="noopener noreferrer" title="Open de Weightless Sculptures"><img src="sculptures/foto9.jpg" alt="Weightless Sculptures"></a>
-                <a class="tegel boek een" href="boeken/the-art-of-nietzsche/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van The Art of Nietzsche"><img src="boeken/the-art-of-nietzsche/cover.webp" alt="The Art of Nietzsche"></a>
-                <a class="tegel boek twee" href="boeken/gedichten-voor-altijd/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Gedichten Voor AlTijd"><img src="boeken/gedichten-voor-altijd/cover.webp" alt="Gedichten Voor AlTijd"></a>
-                <a class="tegel boek drie" href="boeken/kunstwerken/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Kunstwerken"><img src="boeken/kunstwerken/cover.webp" alt="Kunstwerken"></a>
+                <a draggable="false" class="tegel schilderij links" href="paintings/foto5.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de achterzijde"><img draggable="false" src="paintings/foto5.jpg" alt="Schilderij op de achterzijde"></a>
+                <a draggable="false" class="tegel schilderij rechts" href="paintings/foto6.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de achterzijde"><img draggable="false" src="paintings/foto6.jpg" alt="Schilderij op de achterzijde"></a>
+                <a draggable="false" class="tegel sculptuur links" href="sculptures/foto5.jpg" target="_blank" rel="noopener noreferrer" title="Open het sculptuurvoorstel voor AMARE"><img draggable="false" src="sculptures/foto5.jpg" alt="Voorstel AMARE"></a>
+                <a draggable="false" class="tegel sculptuur rechts" href="sculptures/foto9.jpg" target="_blank" rel="noopener noreferrer" title="Open de Weightless Sculptures"><img draggable="false" src="sculptures/foto9.jpg" alt="Weightless Sculptures"></a>
+                <a draggable="false" class="tegel boek een" href="boeken/the-art-of-nietzsche/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van The Art of Nietzsche"><img draggable="false" src="boeken/the-art-of-nietzsche/cover.webp" alt="The Art of Nietzsche"></a>
+                <a draggable="false" class="tegel boek twee" href="boeken/gedichten-voor-altijd/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Gedichten Voor AlTijd"><img draggable="false" src="boeken/gedichten-voor-altijd/cover.webp" alt="Gedichten Voor AlTijd"></a>
+                <a draggable="false" class="tegel boek drie" href="boeken/kunstwerken/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Kunstwerken"><img draggable="false" src="boeken/kunstwerken/cover.webp" alt="Kunstwerken"></a>
             </div>
             <div class="face right">
-                <a class="tegel schilderij links" href="paintings/foto3.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de rechterzijde"><img src="paintings/foto3.jpg" alt="Schilderij op de rechterzijde"></a>
-                <a class="tegel schilderij rechts" href="paintings/foto4.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de rechterzijde"><img src="paintings/foto4.jpg" alt="Schilderij op de rechterzijde"></a>
-                <a class="tegel sculptuur links" href="sculptures/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open Grid for BlackBox at MoonGallery"><img src="sculptures/foto2.jpg" alt="Grid for BlackBox"></a>
-                <a class="tegel sculptuur rechts" href="sculptures/foto4.jpg" target="_blank" rel="noopener noreferrer" title="Open BlackBox on the Moon"><img src="sculptures/foto4.jpg" alt="BlackBox on the Moon"></a>
-                <a class="tegel boek een" href="boeken/stalking-letters/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Stalking Letters"><img src="boeken/stalking-letters/cover.webp" alt="Stalking Letters"></a>
-                <a class="tegel boek twee" href="boeken/leeg-vierkant/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Leeg Vierkant"><img src="boeken/leeg-vierkant/cover.webp" alt="Leeg Vierkant"></a>
-                <a class="tegel boek drie" href="boeken/de-oorlog-van-mijn-vader/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van De oorlog van mijn vader"><img src="boeken/de-oorlog-van-mijn-vader/cover.webp" alt="De oorlog van mijn vader"></a>
+                <a draggable="false" class="tegel schilderij links" href="paintings/foto3.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de rechterzijde"><img draggable="false" src="paintings/foto3.jpg" alt="Schilderij op de rechterzijde"></a>
+                <a draggable="false" class="tegel schilderij rechts" href="paintings/foto4.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de rechterzijde"><img draggable="false" src="paintings/foto4.jpg" alt="Schilderij op de rechterzijde"></a>
+                <a draggable="false" class="tegel sculptuur links" href="sculptures/foto2.jpg" target="_blank" rel="noopener noreferrer" title="Open Grid for BlackBox at MoonGallery"><img draggable="false" src="sculptures/foto2.jpg" alt="Grid for BlackBox"></a>
+                <a draggable="false" class="tegel sculptuur rechts" href="sculptures/foto4.jpg" target="_blank" rel="noopener noreferrer" title="Open BlackBox on the Moon"><img draggable="false" src="sculptures/foto4.jpg" alt="BlackBox on the Moon"></a>
+                <a draggable="false" class="tegel boek een" href="boeken/stalking-letters/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Stalking Letters"><img draggable="false" src="boeken/stalking-letters/cover.webp" alt="Stalking Letters"></a>
+                <a draggable="false" class="tegel boek twee" href="boeken/leeg-vierkant/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Leeg Vierkant"><img draggable="false" src="boeken/leeg-vierkant/cover.webp" alt="Leeg Vierkant"></a>
+                <a draggable="false" class="tegel boek drie" href="boeken/de-oorlog-van-mijn-vader/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van De oorlog van mijn vader"><img draggable="false" src="boeken/de-oorlog-van-mijn-vader/cover.webp" alt="De oorlog van mijn vader"></a>
             </div>
             <div class="face left">
-                <a class="tegel schilderij links" href="paintings/foto7.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de linkerzijde"><img src="paintings/foto7.jpg" alt="Schilderij op de linkerzijde"></a>
-                <a class="tegel schilderij rechts" href="paintings/foto8.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de linkerzijde"><img src="paintings/foto8.jpg" alt="Schilderij op de linkerzijde"></a>
-                <a class="tegel sculptuur links" href="sculptures/foto6.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur met wasknijpers en schelp"><img src="sculptures/foto6.jpg" alt="Sculptuur met wasknijpers"></a>
-                <a class="tegel sculptuur rechts" href="sculptures/foto10.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur in Frévent"><img src="sculptures/foto10.jpg" alt="Sculptuur Frévent"></a>
-                <a class="tegel boek een" href="boeken/over-de-grens/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Over de grens"><img src="boeken/over-de-grens/cover.webp" alt="Over de grens"></a>
-                <a class="tegel boek twee" href="boeken/hegel-tussen-samenvatting-en-gestalte/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Tussen Samenvatting en Gestalte"><img src="boeken/hegel-tussen-samenvatting-en-gestalte/cover.webp" alt="Tussen Samenvatting en Gestalte"></a>
-                <a class="tegel boek drie" href="boeken/zoals-ik-dacht/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Zoals ik dacht"><img src="boeken/zoals-ik-dacht/cover.webp" alt="Zoals ik dacht"></a>
+                <a draggable="false" class="tegel schilderij links" href="paintings/foto7.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de linkerzijde"><img draggable="false" src="paintings/foto7.jpg" alt="Schilderij op de linkerzijde"></a>
+                <a draggable="false" class="tegel schilderij rechts" href="paintings/foto8.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de linkerzijde"><img draggable="false" src="paintings/foto8.jpg" alt="Schilderij op de linkerzijde"></a>
+                <a draggable="false" class="tegel sculptuur links" href="sculptures/foto6.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur met wasknijpers en schelp"><img draggable="false" src="sculptures/foto6.jpg" alt="Sculptuur met wasknijpers"></a>
+                <a draggable="false" class="tegel sculptuur rechts" href="sculptures/foto10.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur in Frévent"><img draggable="false" src="sculptures/foto10.jpg" alt="Sculptuur Frévent"></a>
+                <a draggable="false" class="tegel boek een" href="boeken/over-de-grens/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Over de grens"><img draggable="false" src="boeken/over-de-grens/cover.webp" alt="Over de grens"></a>
+                <a draggable="false" class="tegel boek twee" href="boeken/hegel-tussen-samenvatting-en-gestalte/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Tussen Samenvatting en Gestalte"><img draggable="false" src="boeken/hegel-tussen-samenvatting-en-gestalte/cover.webp" alt="Tussen Samenvatting en Gestalte"></a>
+                <a draggable="false" class="tegel boek drie" href="boeken/zoals-ik-dacht/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Zoals ik dacht"><img draggable="false" src="boeken/zoals-ik-dacht/cover.webp" alt="Zoals ik dacht"></a>
             </div>
             <div class="face top">
-                <a class="tegel schilderij links" href="paintings/foto9.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de bovenkant"><img src="paintings/foto9.jpg" alt="Schilderij op de bovenkant"></a>
-                <a class="tegel schilderij rechts" href="paintings/foto10.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de bovenkant"><img src="paintings/foto10.jpg" alt="Schilderij op de bovenkant"></a>
-                <a class="tegel sculptuur links" href="sculptures/foto3.jpg" target="_blank" rel="noopener noreferrer" title="Open Ruimtelijk Kleursysteem"><img src="sculptures/foto3.jpg" alt="Ruimtelijk Kleursysteem"></a>
-                <a class="tegel sculptuur rechts" href="sculptures/foto7.jpg" target="_blank" rel="noopener noreferrer" title="Open Ballet Leeg Vierkant"><img src="sculptures/foto7.jpg" alt="Ballet Leeg Vierkant"></a>
-                <a class="tegel boek een" href="boeken/body-visions/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Body Visions"><img src="boeken/body-visions/cover.webp" alt="Body Visions"></a>
-                <a class="tegel boek twee" href="boeken/aforismen/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Aforismen"><img src="boeken/aforismen/cover.webp" alt="Aforismen"></a>
-                <a class="tegel boek drie" href="boeken/asnieres-juli-2023/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Asnières juli 2023"><img src="boeken/asnieres-juli-2023/cover.webp" alt="Asnieres juli 2023"></a>
+                <a draggable="false" class="tegel schilderij links" href="paintings/foto9.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de bovenkant"><img draggable="false" src="paintings/foto9.jpg" alt="Schilderij op de bovenkant"></a>
+                <a draggable="false" class="tegel schilderij rechts" href="paintings/foto10.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de bovenkant"><img draggable="false" src="paintings/foto10.jpg" alt="Schilderij op de bovenkant"></a>
+                <a draggable="false" class="tegel sculptuur links" href="sculptures/foto3.jpg" target="_blank" rel="noopener noreferrer" title="Open Ruimtelijk Kleursysteem"><img draggable="false" src="sculptures/foto3.jpg" alt="Ruimtelijk Kleursysteem"></a>
+                <a draggable="false" class="tegel sculptuur rechts" href="sculptures/foto7.jpg" target="_blank" rel="noopener noreferrer" title="Open Ballet Leeg Vierkant"><img draggable="false" src="sculptures/foto7.jpg" alt="Ballet Leeg Vierkant"></a>
+                <a draggable="false" class="tegel boek een" href="boeken/body-visions/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Body Visions"><img draggable="false" src="boeken/body-visions/cover.webp" alt="Body Visions"></a>
+                <a draggable="false" class="tegel boek twee" href="boeken/aforismen/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Aforismen"><img draggable="false" src="boeken/aforismen/cover.webp" alt="Aforismen"></a>
+                <a draggable="false" class="tegel boek drie" href="boeken/asnieres-juli-2023/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Asnières juli 2023"><img draggable="false" src="boeken/asnieres-juli-2023/cover.webp" alt="Asnieres juli 2023"></a>
             </div>
             <div class="face bottom">
-                <a class="tegel schilderij links" href="paintings/foto11.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de onderkant"><img src="paintings/foto11.jpg" alt="Schilderij op de onderkant"></a>
-                <a class="tegel schilderij rechts" href="paintings/foto12.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de onderkant"><img src="paintings/foto12.jpg" alt="Schilderij op de onderkant"></a>
-                <a class="tegel sculptuur links" href="sculptures/Knot.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Blue Knot"><img src="sculptures/Knot.jpg" alt="Blue Knot"></a>
-                <a class="tegel sculptuur rechts" href="sculptures/black Cube2.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur BlackBox"><img src="sculptures/black Cube2.jpg" alt="BlackBox"></a>
-                <a class="tegel boek een" href="boeken/my-models-2016-2021/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van My Models 2016-2021"><img src="boeken/my-models-2016-2021/cover.webp" alt="My Models 2016-2021"></a>
-                <a class="tegel boek twee" href="boeken/comme-je-le-pensais/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Comme je le pensais"><img src="boeken/comme-je-le-pensais/cover.webp" alt="Comme je le pensais"></a>
-                <a class="tegel boek drie" href="boeken/martin-jardin/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Martin Jardin"><img src="boeken/martin-jardin/cover.webp" alt="Martin Jardin"></a>
+                <a draggable="false" class="tegel schilderij links" href="paintings/foto11.jpg" target="_blank" rel="noopener noreferrer" title="Open het schilderij op de onderkant"><img draggable="false" src="paintings/foto11.jpg" alt="Schilderij op de onderkant"></a>
+                <a draggable="false" class="tegel schilderij rechts" href="paintings/foto12.jpg" target="_blank" rel="noopener noreferrer" title="Open het tweede schilderij op de onderkant"><img draggable="false" src="paintings/foto12.jpg" alt="Schilderij op de onderkant"></a>
+                <a draggable="false" class="tegel sculptuur links" href="sculptures/Knot.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur Blue Knot"><img draggable="false" src="sculptures/Knot.jpg" alt="Blue Knot"></a>
+                <a draggable="false" class="tegel sculptuur rechts" href="sculptures/black Cube2.jpg" target="_blank" rel="noopener noreferrer" title="Open de sculptuur BlackBox"><img draggable="false" src="sculptures/black Cube2.jpg" alt="BlackBox"></a>
+                <a draggable="false" class="tegel boek een" href="boeken/my-models-2016-2021/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van My Models 2016-2021"><img draggable="false" src="boeken/my-models-2016-2021/cover.webp" alt="My Models 2016-2021"></a>
+                <a draggable="false" class="tegel boek twee" href="boeken/comme-je-le-pensais/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Comme je le pensais"><img draggable="false" src="boeken/comme-je-le-pensais/cover.webp" alt="Comme je le pensais"></a>
+                <a draggable="false" class="tegel boek drie" href="boeken/martin-jardin/cover.webp" target="_blank" rel="noopener noreferrer" title="Open de omslag van Martin Jardin"><img draggable="false" src="boeken/martin-jardin/cover.webp" alt="Martin Jardin"></a>
             </div>
             <div class="binnen">
-                <img class="zweef-schilderij" src="paintings/foto1.jpg" alt="">
-                <img class="zweef-sculptuur" src="sculptures/foto9.jpg" alt="">
-                <img class="zweef-boek" src="boeken/liefde-en-geweld/cover.webp" alt="">
+                <img draggable="false" class="zweef-schilderij" src="paintings/foto1.jpg" alt="">
+                <img draggable="false" class="zweef-sculptuur" src="sculptures/foto9.jpg" alt="">
+                <img draggable="false" class="zweef-boek" src="boeken/liefde-en-geweld/cover.webp" alt="">
             </div>
         </div>
         </div>
@@ -382,10 +392,36 @@
         var hoekY = 0;
         var laatsteX = 0;
         var laatsteY = 0;
+        var pointerId = null;
+        var gevangen = false;
+        var vlakken = cube.querySelectorAll(".face");
 
         function zetSchaal(waarde) {
             schaal = Math.min(2.8, Math.max(0.8, waarde));
             zoomlaag.style.transform = "scale(" + schaal.toFixed(2) + ")";
+        }
+
+        function wereldMatrix(el) {
+            var wereld = new DOMMatrix();
+            var keten = [];
+            var node = el;
+            while (node && node.id !== "stage") {
+                keten.push(node);
+                node = node.parentElement;
+            }
+            for (var i = keten.length - 1; i >= 0; i--) {
+                var t = getComputedStyle(keten[i]).transform;
+                if (t && t !== "none") wereld = wereld.multiply(new DOMMatrix(t));
+            }
+            return wereld;
+        }
+
+        function werkVoorkantenBij() {
+            for (var i = 0; i < vlakken.length; i++) {
+                var matrix = wereldMatrix(vlakken[i]);
+                var naarVorenen = matrix.m33 > 0.08;
+                vlakken[i].classList.toggle("voorkant", naarVorenen);
+            }
         }
 
         function huidigeHoek() {
@@ -434,19 +470,24 @@
             if (event.button !== 0) return;
             sleept = true;
             bewogen = false;
+            gevangen = false;
+            pointerId = event.pointerId;
             startX = laatsteX = event.clientX;
             startY = laatsteY = event.clientY;
             cube.classList.add("sleept");
-            stage.setPointerCapture(event.pointerId);
         });
 
-        stage.addEventListener("pointermove", function (event) {
+        function volgSleep(event) {
             if (!sleept) return;
             var dx = event.clientX - startX;
             var dy = event.clientY - startY;
             if (!bewogen && Math.hypot(dx, dy) > 5) {
                 bewogen = true;
                 startHandmatig();
+                if (!gevangen && pointerId != null) {
+                    stage.setPointerCapture(pointerId);
+                    gevangen = true;
+                }
             }
             if (!bewogen) return;
             hoekY += (event.clientX - laatsteX) * 0.45;
@@ -454,21 +495,42 @@
             laatsteX = event.clientX;
             laatsteY = event.clientY;
             tekenHandmatig();
-        });
+            werkVoorkantenBij();
+        }
+        window.addEventListener("pointermove", volgSleep);
 
         function stopSlepen() {
             sleept = false;
             cube.classList.remove("sleept");
+            if (gevangen && pointerId != null && stage.hasPointerCapture(pointerId)) {
+                stage.releasePointerCapture(pointerId);
+            }
+            gevangen = false;
+            pointerId = null;
+            if (bewogen) {
+                setTimeout(function () { bewogen = false; }, 0);
+            }
         }
-        stage.addEventListener("pointerup", stopSlepen);
+        window.addEventListener("pointerup", stopSlepen);
         stage.addEventListener("pointercancel", stopSlepen);
 
-        cube.addEventListener("click", function (event) {
+        stage.addEventListener("dragstart", function (event) {
+            event.preventDefault();
+        });
+
+        stage.addEventListener("click", function (event) {
             if (!bewogen) return;
             event.preventDefault();
             event.stopPropagation();
             bewogen = false;
         }, true);
+
+        function lus() {
+            werkVoorkantenBij();
+            requestAnimationFrame(lus);
+        }
+        werkVoorkantenBij();
+        requestAnimationFrame(lus);
     })();
     </script>
 
